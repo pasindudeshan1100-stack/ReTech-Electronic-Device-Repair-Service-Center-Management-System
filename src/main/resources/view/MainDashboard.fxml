@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="750" prefWidth="1300" stylesheets="@../css/Dashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.MainDashboardPageController">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="250.0" spacing="0" styleClass="sidebar">
+
+            <VBox alignment="CENTER_LEFT" styleClass="logo-area">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <StackPane styleClass="logo-icon">
+                        <Label styleClass="logo-letter" text="R" />
+                    </StackPane>
+                    <VBox spacing="0">
+                        <Label styleClass="logo-title" text="ReTECH" />
+                        <Label styleClass="logo-subtitle" text="REPAIR CENTER" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <Label styleClass="menu-heading" text="MAIN MENU" />
+
+            <Button id="active-menu" onAction="#dashboardOnAction" styleClass="menu-button" stylesheets="@../css/Dashboard.css" text="⌂   Dashboard" />
+            <Button onAction="#customerOnAction" styleClass="menu-button" text="♙   Customers" />
+            <Button onAction="#deviceIntakeOnAction" styleClass="menu-button" text="▣   Device Intake" />
+            <Button onAction="#repairManagementOnAction" styleClass="menu-button" text="⚙   Repair Management" />
+            <Button onAction="#sparePartsOnAction" styleClass="menu-button" text="▤   Spare Parts" />
+            <Button onAction="#partsAllocationOnAction" styleClass="menu-button" text="▧   Parts Allocation" />
+            <Button onAction="#PayementOnAction" styleClass="menu-button" text="▤   Invoice &amp; Payment" />
+            <Button onAction="#repairHistoryOnAction" styleClass="menu-button" text="◷   Repair History" />
+            <Button onAction="#reportsOnAction" styleClass="menu-button" text="▥   Reports" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button onAction="#logOutOnAction" prefHeight="38.0" prefWidth="170.0" styleClass="logout-button" text="↪   Logout">
+            <VBox.margin>
+               <Insets left="5.0" />
+            </VBox.margin></Button>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="20" styleClass="main-content">
+
+            <!-- TOP HEADER -->
+            <HBox alignment="CENTER_LEFT" styleClass="top-header">
+                <VBox spacing="3">
+                    <Label styleClass="page-title" text="Main Dashboard" />
+                    <Label styleClass="page-subtitle" text="Welcome back! Here's your repair center overview." />
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Label styleClass="online-dot" text="●" />
+                <Label styleClass="admin-label" text="ADMIN PANEL" />
+                <StackPane styleClass="profile-icon">
+                    <Label styleClass="profile-letter" text="A" />
+                </StackPane>
+            </HBox>
+
+            <!-- SUMMARY CARDS -->
+            <GridPane hgap="18" vgap="18">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                </columnConstraints>
+
+                <VBox styleClass="stat-card green-card" GridPane.columnIndex="0">
+                    <HBox alignment="CENTER_LEFT">
+                        <StackPane styleClass="stat-icon green-icon">
+                            <Label text="♙" />
+                        </StackPane>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="stat-caption" text="CUSTOMERS" />
+                    </HBox>
+                    <Label fx:id="lblCustomers" styleClass="stat-value" text="125" />
+                    <Label styleClass="stat-description" text="Total registered customers" />
+                    <Region VBox.vgrow="ALWAYS" />
+                    <Region styleClass="green-line" />
+                </VBox>
+
+                <VBox styleClass="stat-card blue-card" GridPane.columnIndex="1">
+                    <HBox alignment="CENTER_LEFT">
+                        <StackPane styleClass="stat-icon blue-icon">
+                            <Label text="⚙" />
+                        </StackPane>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="stat-caption" text="ACTIVE REPAIRS" />
+                    </HBox>
+                    <Label fx:id="lblActiveRepairs" styleClass="stat-value" text="24" />
+                    <Label styleClass="stat-description" text="Currently being repaired" />
+                    <Region VBox.vgrow="ALWAYS" />
+                    <Region styleClass="blue-line" />
+                </VBox>
+
+                <VBox styleClass="stat-card orange-card" GridPane.columnIndex="2">
+                    <HBox alignment="CENTER_LEFT">
+                        <StackPane styleClass="stat-icon orange-icon">
+                            <Label text="✓" />
+                        </StackPane>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="stat-caption" text="READY TO COLLECT" />
+                    </HBox>
+                    <Label fx:id="lblReadyRepairs" styleClass="stat-value" text="08" />
+                    <Label styleClass="stat-description" text="Waiting for customer pickup" />
+                    <Region VBox.vgrow="ALWAYS" />
+                    <Region styleClass="orange-line" />
+                </VBox>
+
+                <VBox styleClass="stat-card red-card" GridPane.columnIndex="3">
+                    <HBox alignment="CENTER_LEFT">
+                        <StackPane styleClass="stat-icon red-icon">
+                            <Label text="₨" />
+                        </StackPane>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="stat-caption" text="TODAY'S REVENUE" />
+                    </HBox>
+                    <Label fx:id="lblRevenue" styleClass="stat-value" text="Rs. 45,000" />
+                    <Label styleClass="stat-description" text="Revenue received today" />
+                    <Region VBox.vgrow="ALWAYS" />
+                    <Region styleClass="red-line" />
+                </VBox>
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <!-- BOTTOM PANELS -->
+            <HBox spacing="18" VBox.vgrow="ALWAYS">
+
+                <!-- RECENT REPAIRS -->
+                <VBox prefWidth="650" spacing="14" styleClass="content-panel" HBox.hgrow="ALWAYS">
+
+                    <HBox alignment="CENTER_LEFT" styleClass="panel-heading">
+                        <Label styleClass="panel-title" text="Recent Repair Requests" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button styleClass="view-all-button" text="View All →" />
+                    </HBox>
+
+                    <TableView fx:id="tblRepairs" prefHeight="460.0" prefWidth="661.0" styleClass="repair-table" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colRepairId" prefWidth="150.0" text="Repair ID" />
+                            <TableColumn fx:id="colCustomer" prefWidth="200.0" text="Customer" />
+                            <TableColumn fx:id="colDevice" prefWidth="200.0" text="Device" />
+                            <TableColumn fx:id="colStatus" prefWidth="194.4000183105469" text="Status" />
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- REPAIR STATUS CHART -->
+                <VBox prefWidth="455" spacing="12" styleClass="content-panel">
+
+                    <Label styleClass="panel-title" text="Repair Status Summary" />
+
+                    <StackPane VBox.vgrow="ALWAYS">
+
+                        <PieChart fx:id="repairChart" animated="false" labelsVisible="false" legendVisible="false" prefHeight="430" prefWidth="400" />
+
+                        <VBox alignment="CENTER" mouseTransparent="true" spacing="2">
+
+                            <Label fx:id="lblTotalRepairs" styleClass="chart-center-value" text="45" />
+
+                            <Label styleClass="chart-center-text" text="Total Repairs" />
+                        </VBox>
+
+                    </StackPane>
+
+                    <GridPane hgap="25" vgap="10">
+
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                            <HBox alignment="CENTER_LEFT" spacing="7">
+                                <Region styleClass="legend-green" />
+                                <Label styleClass="legend-text" text="Received" />
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="7">
+                                <Region styleClass="legend-purple" />
+                                <Label styleClass="legend-text" text="Diagnosing" />
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="7">
+                                <Region styleClass="legend-blue" />
+                                <Label styleClass="legend-text" text="In Progress" />
+                            </HBox>
+                     <GridPane.margin>
+                        <Insets right="10.0" />
+                     </GridPane.margin>
+
+                        </VBox>
+
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                            <HBox alignment="CENTER_LEFT" spacing="7">
+                                <Region styleClass="legend-orange" />
+                                <Label styleClass="legend-text" text="Ready for Collection" />
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="7">
+                                <Region styleClass="legend-teal" />
+                                <Label styleClass="legend-text" text="Collected" />
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="7">
+                                <Region styleClass="legend-red" />
+                                <Label styleClass="legend-text" text="Cancelled" />
+                            </HBox>
+
+                        </VBox>
+                  <columnConstraints>
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints />
+                  </rowConstraints>
+                  <VBox.margin>
+                     <Insets left="100.0" />
+                  </VBox.margin>
+
+                    </GridPane>
+
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
