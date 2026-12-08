@@ -1,14 +1,157 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="Controller.LoginController"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/Login.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.LoginPageController">
+
+    <children>
+
+        <HBox spacing="0" styleClass="main-container" AnchorPane.bottomAnchor="22" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30" AnchorPane.topAnchor="22">
+
+            <!-- LEFT LOGIN FORM -->
+
+            <VBox alignment="CENTER" prefWidth="500" spacing="17" styleClass="login-panel">
+
+                <padding>
+                    <Insets bottom="30" left="55" right="55" top="35" />
+                </padding>
+
+                <VBox alignment="CENTER_LEFT" maxWidth="350" spacing="7">
+
+                    <Label styleClass="form-logo" text="⚙ ReTech" />
+
+                    <Region prefHeight="12" />
+
+                    <Label styleClass="login-title" text="Login to your Account" />
+
+                    <Label styleClass="login-subtitle" text="Welcome back! Sign in to continue." />
+
+                </VBox>
+
+                <Region prefHeight="5" />
+
+                <!-- USERNAME -->
+
+                <VBox maxWidth="350" spacing="8">
+
+                    <Label styleClass="field-label" text="Username" />
+
+                    <TextField fx:id="txtUsername" prefHeight="48" promptText="Enter your username" styleClass="input-field" />
+
+                </VBox>
+
+                <!-- PASSWORD -->
+
+                <VBox maxWidth="350" spacing="8">
+
+                    <Label styleClass="field-label" text="Password" />
+
+                    <PasswordField fx:id="txtPassword" prefHeight="48" promptText="Enter your password" styleClass="input-field" />
+
+                </VBox>
+
+                <!-- ERROR MESSAGE -->
+
+                <Label fx:id="lblMessage" maxWidth="350" styleClass="error-message" wrapText="true" />
+
+                <!-- REMEMBER / FORGOT -->
+
+                <HBox alignment="CENTER" maxWidth="350">
+
+                    <CheckBox mnemonicParsing="false" styleClass="remember-check" text="Remember me" />
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Hyperlink styleClass="form-link" text="Forgot Password?" />
+
+                </HBox>
+
+                <!-- BUTTONS -->
+
+                <VBox maxWidth="350" spacing="12">
+
+                    <Button maxWidth="Infinity" onAction="#loginOnAction" prefHeight="48" styleClass="login-button" text="LOG IN" />
+
+                    <Button maxWidth="Infinity" onAction="#clearOnAction" prefHeight="45" styleClass="clear-button" text="CLEAR / RESET" />
+
+                </VBox>
+
+                <!-- CREATE ACCOUNT -->
+
+                <HBox alignment="CENTER" spacing="5">
+
+                    <Label styleClass="account-text" text="Don't have an account?" />
+
+                    <Hyperlink styleClass="form-link" text="Create an account" />
+
+                </HBox>
+
+            </VBox>
+
+            <!-- RIGHT BLUE BRAND PANEL -->
+
+            <VBox alignment="CENTER" spacing="20" styleClass="brand-panel" HBox.hgrow="ALWAYS">
+
+                <padding>
+                    <Insets bottom="35" left="30" right="30" top="40" />
+                </padding>
+
+                <Label styleClass="brand-title" text="ReTech" />
+
+                <Label styleClass="brand-subtitle" text="DEVICE REPAIR CENTER" />
+
+                <Region prefHeight="10" />
+
+                <!-- ABSTRACT REPAIR ILLUSTRATION -->
+
+                <StackPane prefHeight="240" prefWidth="340" styleClass="illustration-area">
+
+                    <Circle radius="105" styleClass="outer-circle" />
+
+                    <Circle radius="78" styleClass="middle-circle" />
+
+                    <Circle radius="53" styleClass="inner-circle" />
+
+                    <Label styleClass="illustration-icon" text="⚙" />
+
+                    <Circle radius="10" styleClass="small-circle" translateX="100" translateY="-65" />
+
+                    <Circle radius="13" styleClass="small-circle" translateX="-105" translateY="65" />
+
+                </StackPane>
+
+                <VBox alignment="CENTER" spacing="12">
+
+                    <Label styleClass="brand-heading" text="Repair Smarter." />
+
+                    <Label styleClass="brand-heading" text="Serve Better." />
+
+                    <Label styleClass="brand-description" text="Manage repairs, customers and spare parts" />
+
+                    <Label styleClass="brand-description" text="All in one smart management system." />
+
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Label styleClass="brand-footer" text="© 2026 ReTech Management System" />
+
+            </VBox>
+
+        </HBox>
+
+    </children>
 
 </AnchorPane>
