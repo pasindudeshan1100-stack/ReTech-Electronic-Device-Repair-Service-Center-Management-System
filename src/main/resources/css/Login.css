@@ -1,0 +1,280 @@
+
+/* =====================================
+   RETECH LOGIN - DRIBBBLE INSPIRED UI
+===================================== */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #EAF0F7;
+}
+
+/* MAIN CONTAINER */
+
+.main-container {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(40, 60, 100, 0.15),
+        25, 0, 0, 8
+    );
+}
+
+/* =====================================
+   LEFT LOGIN PANEL
+===================================== */
+
+.login-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 15px 0 0 15px;
+}
+
+/* LOGO */
+
+.form-logo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1761CE;
+}
+
+/* LOGIN TITLE */
+
+.login-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #19243B;
+}
+
+.login-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #929BAA;
+}
+
+/* FIELD LABEL */
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #536078;
+}
+
+/* =====================================
+   TEXT FIELDS
+===================================== */
+
+.input-field {
+    -fx-background-color: #FFFFFF;
+
+    -fx-border-color: #E1E7EF;
+    -fx-border-width: 1px;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+
+    -fx-padding: 0 14px;
+
+    -fx-font-size: 13px;
+    -fx-text-fill: #34435C;
+    -fx-prompt-text-fill: #A6B0BF;
+}
+
+.input-field:hover {
+    -fx-border-color: #A9C5EF;
+}
+
+.input-field:focused {
+    -fx-border-color: #1765D1;
+    -fx-border-width: 1.5px;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(23, 101, 209, 0.13),
+        8, 0, 0, 1
+    );
+}
+
+/* =====================================
+   CHECKBOX
+===================================== */
+
+.remember-check {
+    -fx-font-size: 11px;
+    -fx-text-fill: #68758A;
+    -fx-cursor: hand;
+}
+
+.remember-check .box {
+    -fx-background-color: white;
+    -fx-border-color: #CAD4E2;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.remember-check:selected .box {
+    -fx-background-color: #1765D1;
+    -fx-border-color: #1765D1;
+}
+
+.remember-check:selected .mark {
+    -fx-background-color: white;
+}
+
+/* =====================================
+   HYPERLINK
+===================================== */
+
+.form-link {
+    -fx-text-fill: #1765D1;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+
+.form-link:hover {
+    -fx-text-fill: #0B4BA8;
+    -fx-underline: true;
+}
+
+/* =====================================
+   LOGIN BUTTON
+===================================== */
+
+.login-button {
+    -fx-background-color: #1761CE;
+    -fx-background-radius: 7px;
+
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(23, 97, 206, 0.18),
+        8, 0, 0, 3
+    );
+}
+
+.login-button:hover {
+    -fx-background-color: #0D50B6;
+}
+
+.login-button:pressed {
+    -fx-background-color: #0A4299;
+}
+
+/* =====================================
+   CLEAR BUTTON
+===================================== */
+
+.clear-button {
+    -fx-background-color: #F1F5FC;
+    -fx-background-radius: 7px;
+
+    -fx-border-color: #E1E9F5;
+    -fx-border-radius: 7px;
+
+    -fx-text-fill: #526A8E;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #E5EDFA;
+    -fx-border-color: #C7D8F1;
+}
+
+/* ACCOUNT TEXT */
+
+.account-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #8994A7;
+}
+
+/* ERROR */
+
+.error-message {
+    -fx-font-size: 11px;
+    -fx-text-fill: #E34B5F;
+    -fx-font-weight: bold;
+}
+
+/* =====================================
+   RIGHT BRAND PANEL
+===================================== */
+
+.brand-panel {
+    -fx-background-color: #1765D1;
+    -fx-background-radius: 0 15px 15px 0;
+}
+
+.brand-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.brand-subtitle {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #CDE2FF;
+    -fx-letter-spacing: 3px;
+}
+
+/* ILLUSTRATION AREA */
+
+.illustration-area {
+    -fx-background-color: transparent;
+}
+
+.outer-circle {
+    -fx-fill: rgba(255,255,255,0.08);
+    -fx-stroke: rgba(255,255,255,0.12);
+    -fx-stroke-width: 2px;
+}
+
+.middle-circle {
+    -fx-fill: rgba(255,255,255,0.10);
+    -fx-stroke: rgba(255,255,255,0.18);
+    -fx-stroke-width: 2px;
+}
+
+.inner-circle {
+    -fx-fill: #FFFFFF;
+    -fx-stroke: #DCEAFF;
+    -fx-stroke-width: 3px;
+}
+
+.illustration-icon {
+    -fx-font-size: 55px;
+    -fx-text-fill: #1765D1;
+}
+
+.small-circle {
+    -fx-fill: #8FC3FF;
+    -fx-stroke: white;
+    -fx-stroke-width: 3px;
+}
+
+/* BRAND DESCRIPTION */
+
+.brand-heading {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.brand-description {
+    -fx-font-size: 11px;
+    -fx-text-fill: #D8E8FF;
+}
+
+.brand-footer {
+    -fx-font-size: 10px;
+    -fx-text-fill: #C8DEFF;
+}
