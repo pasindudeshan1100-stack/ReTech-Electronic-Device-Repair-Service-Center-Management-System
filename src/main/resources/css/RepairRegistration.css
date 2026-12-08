@@ -1,0 +1,324 @@
+
+.root {
+    -fx-font-family: "Poppins", "Arial";
+    -fx-background-color: #f4f6fa;
+}
+
+/* SIDEBAR */
+.sidebar {
+    -fx-background-color: #171c32;
+    -fx-padding: 25 16 22 16;
+}
+
+.logo-area {
+    -fx-padding: 8 8 35 8;
+}
+
+.logo-icon {
+    -fx-background-color: #20b978;
+    -fx-background-radius: 12;
+    -fx-min-width: 43px;
+    -fx-min-height: 43px;
+    -fx-pref-width: 43px;
+    -fx-pref-height: 43px;
+}
+
+.logo-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.logo-title {
+    -fx-text-fill: white;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.logo-subtitle {
+    -fx-text-fill: #9299ad;
+    -fx-font-size: 9px;
+    -fx-letter-spacing: 2px;
+}
+
+.menu-heading {
+    -fx-text-fill: #7f879e;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 12 12;
+}
+
+.navigation {
+    -fx-spacing: 8;
+}
+
+/* NAVIGATION BUTTONS */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b8bfd0;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13 14;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+    -fx-max-width: Infinity;
+}
+
+.menu-button:hover {
+    -fx-background-color: #252d49;
+    -fx-text-fill: white;
+}
+
+#active-menu {
+    -fx-background-color: #3478ed;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* LOGOUT */
+.logout-button {
+    -fx-background-color: #292e45;
+    -fx-text-fill: #ff7785;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13 14;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+    -fx-max-width: Infinity;
+}
+
+.logout-button:hover {
+    -fx-background-color: #3a3047;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    -fx-background-color: #f4f6f9;
+    -fx-padding: 18 22 20 22;
+}
+
+.top-header {
+    -fx-background-color: #ffffff;
+    -fx-padding: 12 18 12 18;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 8, 0, 0, 2);
+}
+
+.page-title {
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.online-dot {
+    -fx-text-fill: #10b981;
+    -fx-font-size: 11px;
+    -fx-padding: 0 6 0 0;
+}
+
+.admin-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 12 0 0;
+}
+
+.profile-icon {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 50%;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+    -fx-alignment: CENTER;
+}
+
+.profile-letter {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* SCROLL PANE */
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: #f4f6fa;
+}
+
+.page-container {
+    -fx-padding: 25 30 30 30;
+    -fx-background-color: #f4f6fa;
+}
+
+/* CONTENT CARDS */
+.content-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 13px;
+    -fx-border-color: #e9edf4;
+    -fx-border-radius: 13px;
+    -fx-padding: 23px;
+    -fx-effect: dropshadow(
+        gaussian, rgba(30, 45, 75, 0.04), 10, 0, 0, 3
+    );
+}
+
+.step-number {
+    -fx-background-color: #eaf1ff;
+    -fx-text-fill: #3478ed;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9px;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-alignment: CENTER;
+}
+
+.section-title {
+    -fx-text-fill: #202943;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.section-subtitle {
+    -fx-text-fill: #9299a9;
+    -fx-font-size: 10px;
+}
+
+.field-label,
+GridPane > .label,
+.content-panel > .label {
+    -fx-text-fill: #414a60;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* TEXT FIELD */
+.text-field {
+    -fx-background-color: #f8f9fc;
+    -fx-border-color: #e1e6ef;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-pref-height: 39px;
+    -fx-padding: 0 12px;
+    -fx-font-size: 11px;
+    -fx-text-fill: #333d54;
+}
+
+.text-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #3478ed;
+}
+
+/* AUTO GENERATED ID */
+.readonly-field {
+    -fx-background-color: #edf3ff;
+    -fx-border-color: #d5e3ff;
+    -fx-text-fill: #3478ed;
+    -fx-font-weight: bold;
+}
+
+/* COMBO BOX */
+.combo-box {
+    -fx-background-color: #f8f9fc;
+    -fx-border-color: #e1e6ef;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-pref-height: 39px;
+    -fx-font-size: 11px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #3478ed;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #333d54;
+    -fx-font-size: 11px;
+}
+
+/* DATE PICKER */
+.date-picker {
+    -fx-background-color: #f8f9fc;
+    -fx-border-color: #e1e6ef;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-pref-height: 39px;
+    -fx-font-size: 11px;
+}
+
+.date-picker:focused {
+    -fx-border-color: #3478ed;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* TEXT AREA */
+.text-area {
+    -fx-background-color: #f8f9fc;
+    -fx-border-color: #e1e6ef;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-font-size: 11px;
+    -fx-text-fill: #333d54;
+}
+
+.text-area:focused {
+    -fx-border-color: #3478ed;
+}
+
+.text-area .content {
+    -fx-background-color: #f8f9fc;
+}
+
+/* INITIAL STATUS */
+.status-received {
+    -fx-background-color: #e7f7ef;
+    -fx-text-fill: #15945c;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 12;
+    -fx-background-radius: 7px;
+    -fx-max-width: Infinity;
+}
+
+/* BUTTONS */
+.primary-button {
+    -fx-background-color: #3478ed;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 22px;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2464d1;
+}
+
+.clear-button {
+    -fx-background-color: #edf0f5;
+    -fx-text-fill: #555e72;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 22px;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #dfe4ec;
+}
