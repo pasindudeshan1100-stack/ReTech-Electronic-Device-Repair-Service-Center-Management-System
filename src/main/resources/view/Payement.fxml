@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="750" prefWidth="1300" stylesheets="@../css/Payment.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.PaymentController">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="225" spacing="12" styleClass="sidebar" stylesheets="@../css/Dashboard.css">
+
+            <VBox styleClass="logo-area">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="logo-icon">
+                        <Label styleClass="logo-letter" text="R" />
+                    </StackPane>
+                    <VBox spacing="3">
+                        <Label styleClass="logo-title" text="ReTECH" />
+                        <Label styleClass="logo-subtitle" text="REPAIR CENTER" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <Label styleClass="menu-heading" text="MAIN MENU" />
+
+            <Button onAction="#dashboardOnAction" styleClass="menu-button" text="⌂   Dashboard" />
+            <Button onAction="#customerOnAction" styleClass="menu-button" text="♙   Customers" />
+            <Button onAction="#deviceIntakeOnAction" styleClass="menu-button" text="▣   Device Intake" />
+            <Button onAction="#repairManagementOnAction" styleClass="menu-button" text="⚙   Repair Management" />
+            <Button onAction="#sparePartsOnAction" styleClass="menu-button" text="▤   Spare Parts" />
+            <Button onAction="#partsAllocationOnAction" styleClass="menu-button" text="▧   Parts Allocation" />
+            <Button id="active-menu" onAction="#PayementOnAction" styleClass="menu-button" text="▤   Invoice &amp; Payment" />
+            <Button onAction="#repairHistoryOnAction" styleClass="menu-button" text="◷   Repair History" />
+            <Button onAction="#reportsOnAction" styleClass="menu-button" text="▥   Reports" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button onAction="#logOutOnAction" styleClass="logout-button" text="↪   Logout" />
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <BorderPane styleClass="main-container">
+
+            <!-- TOP HEADER -->
+            <top>
+                <HBox alignment="CENTER_LEFT" styleClass="top-header">
+                    <VBox spacing="5">
+                        <Label styleClass="page-title" text="Invoice &amp; Payment" />
+                        <Label styleClass="page-subtitle" text="Create invoices and process customer payments" />
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Label styleClass="online-dot" text="●" />
+                    <Label styleClass="admin-label" text="ADMIN PANEL" />
+
+                    <StackPane styleClass="profile-icon">
+                        <Label styleClass="profile-letter" text="A" />
+                    </StackPane>
+                </HBox>
+            </top>
+
+            <!-- PAGE CONTENT -->
+            <center>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+
+                    <VBox spacing="18" styleClass="content">
+
+                        <!-- TOP ROW -->
+                        <HBox spacing="18">
+
+                            <!-- REPAIR INFORMATION -->
+                            <VBox spacing="15" styleClass="section-card" HBox.hgrow="ALWAYS">
+
+                                <VBox spacing="4">
+                                    <Label styleClass="section-title" text="Repair Information" />
+                                    <Label styleClass="section-subtitle" text="Select a completed repair ready for collection" />
+                                </VBox>
+
+                                <Label styleClass="field-label" text="Repair ID" />
+
+                                <HBox spacing="8">
+                                    <ComboBox fx:id="cmbRepairId" maxWidth="Infinity" promptText="Select Repair ID" HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#loadRepair" styleClass="secondary-button" text="Load" />
+                                </HBox>
+
+                                <Label styleClass="field-label" text="Customer Name" />
+                                <TextField fx:id="txtCustomer" editable="false" promptText="Customer name" styleClass="text-field" />
+
+                                <Label styleClass="field-label" text="Device" />
+                                <TextField fx:id="txtDevice" editable="false" promptText="Device details" styleClass="text-field" />
+                            </VBox>
+
+                            <!-- INVOICE INFORMATION -->
+                            <VBox spacing="15" styleClass="section-card" HBox.hgrow="ALWAYS">
+
+                                <VBox spacing="4">
+                                    <Label styleClass="section-title" text="Invoice Information" />
+                                    <Label styleClass="section-subtitle" text="Invoice identification" />
+                                </VBox>
+
+                                <Label styleClass="field-label" text="Invoice ID" />
+                                <TextField fx:id="txtInvoiceId" editable="false" promptText="Generated Invoice ID" styleClass="text-field" />
+
+                                <Label styleClass="field-label" text="Invoice Date" />
+                                <Label fx:id="lblInvoiceDate" styleClass="date-value" text="Current Date" />
+
+                                <Label styleClass="field-label" text="Repair Status" />
+                                <Label styleClass="status-label" text="Ready for Collection" />
+                            </VBox>
+
+                        </HBox>
+
+                        <!-- PARTS TABLE -->
+                        <VBox spacing="15" styleClass="section-card">
+
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="4">
+                                    <Label styleClass="section-title" text="Parts Used" />
+                                    <Label styleClass="section-subtitle" text="Spare parts allocated to this repair" />
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Label fx:id="lblPartsTotal" styleClass="total-value" text="LKR 0.00" />
+                            </HBox>
+
+                            <TableView fx:id="tblInvoiceParts" prefHeight="190" styleClass="data-table">
+                                <columns>
+                                    <TableColumn fx:id="colPartId" prefWidth="130" text="Part ID" />
+                                    <TableColumn fx:id="colPartName" prefWidth="240" text="Part Name" />
+                                    <TableColumn fx:id="colQuantity" prefWidth="130" text="Quantity" />
+                                    <TableColumn fx:id="colUnitPrice" prefWidth="180" text="Unit Price (LKR)" />
+                                    <TableColumn fx:id="colLineTotal" prefWidth="190" text="Line Total (LKR)" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                        <!-- BOTTOM ROW -->
+                        <HBox spacing="18">
+
+                            <!-- PAYMENT DETAILS -->
+                            <VBox spacing="15" styleClass="section-card" HBox.hgrow="ALWAYS">
+
+                                <VBox spacing="4">
+                                    <Label styleClass="section-title" text="Payment Details" />
+                                    <Label styleClass="section-subtitle" text="Enter customer payment information" />
+                                </VBox>
+
+                                <Label styleClass="field-label" text="Amount Paid (LKR)" />
+                                <TextField fx:id="txtAmountPaid" promptText="Enter amount paid" styleClass="text-field" />
+
+                                <Label styleClass="field-label" text="Payment Method" />
+                                <ComboBox fx:id="cmbPaymentMethod" maxWidth="Infinity" promptText="Select Cash or Card" />
+
+                                <Label styleClass="field-label" text="Change (LKR)" />
+                                <TextField fx:id="txtChange" editable="false" styleClass="text-field" text="0.00" />
+
+                                <Button onAction="#calculateChange" styleClass="secondary-button" text="Calculate Change" />
+
+                                <Label fx:id="lblPaymentMessage" styleClass="message-label" text="" />
+                            </VBox>
+
+                            <!-- INVOICE SUMMARY -->
+                            <VBox spacing="15" styleClass="summary-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="section-title" text="Invoice Summary" />
+
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label styleClass="summary-label" text="Parts Cost" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="lblSummaryParts" styleClass="summary-value" text="LKR 0.00" />
+                                </HBox>
+
+                                <Label styleClass="summary-label" text="Service Charge (LKR)" />
+
+                                <TextField fx:id="txtServiceCharge" promptText="Enter service charge" styleClass="text-field" />
+
+                                <Button maxWidth="Infinity" onAction="#calculateTotal" styleClass="secondary-button" text="Calculate Total" />
+
+                                <Separator />
+
+                                <Label styleClass="grand-total-label" text="GRAND TOTAL" />
+
+                                <Label fx:id="txtGrandTotal" styleClass="grand-total-value" text="LKR 0.00" />
+
+                                <HBox alignment="CENTER_LEFT">
+                                    <Button onAction="#clearFields" styleClass="clear-button" text="Clear" />
+
+                                    <Region HBox.hgrow="ALWAYS" />
+
+                                    <Button onAction="#saveInvoice" styleClass="primary-button" text="Save Invoice &amp; Payment" />
+                                </HBox>
+
+                                <HBox spacing="10">
+                                    <Button maxWidth="Infinity" onAction="#printInvoice" styleClass="print-button" text="Print Invoice" HBox.hgrow="ALWAYS" />
+
+                                    <Button maxWidth="Infinity" onAction="#exportPDF" styleClass="secondary-button" text="Export PDF" HBox.hgrow="ALWAYS" />
+                                </HBox>
+
+                            </VBox>
+                        </HBox>
+
+                    </VBox>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

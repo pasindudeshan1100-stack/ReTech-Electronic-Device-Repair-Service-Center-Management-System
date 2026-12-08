@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="750" prefWidth="1300" stylesheets="@../css/SparePartsRegistration.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.SparePartsManagementController">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="255" styleClass="sidebar" stylesheets="@../css/Dashboard.css">
+
+            <VBox alignment="CENTER_LEFT" spacing="5" styleClass="logo-area">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="logo-icon">
+                        <Label styleClass="logo-letter" text="R" />
+                    </StackPane>
+                    <VBox spacing="1">
+                        <Label styleClass="logo-title" text="ReTECH" />
+                        <Label styleClass="logo-subtitle" text="REPAIR CENTER" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <Label styleClass="menu-heading" text="MAIN MENU" />
+             <Button onAction="#goDashboard" styleClass="menu-button" text="▦    Dashboard" />
+
+            <VBox spacing="7" styleClass="navigation">
+                <Button onAction="#goCustomers" styleClass="menu-button" text="♙    Customers" />
+                <Button onAction="#goDeviceIntake" styleClass="menu-button" text="＋    Device Intake" />
+                <Button onAction="#goRepairManagement" styleClass="menu-button" text="⚙    Repair Management" />
+                <Button id="active-menu" onAction="#goSpareParts" styleClass="menu-button" text="▤    Spare Parts" />
+                <Button onAction="#goPartsAllocation" styleClass="menu-button" text="▣    Parts Allocation" />
+                <Button onAction="#goInvoicePayment" styleClass="menu-button" text="▧    Invoice &amp; Payment" />
+                <Button onAction="#goRepairHistory" styleClass="menu-button" text="◷    Repair History" />
+                <Button onAction="#goReports" styleClass="menu-button" text="▥    Reports" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button onAction="#logout" styleClass="logout-button" text="⇥    Logout" />
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <BorderPane styleClass="main-content">
+
+            <!-- HEADER -->
+            <top>
+                <HBox alignment="CENTER_LEFT" styleClass="top-header">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label styleClass="page-title" text="Spare Parts Management" />
+                        <Label styleClass="page-subtitle" text="Manage spare parts and monitor inventory stock" />
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Label styleClass="online-dot" text="●" />
+                    <Label styleClass="admin-label" text="ADMIN PANEL" />
+
+                    <StackPane styleClass="profile-icon">
+                        <Label styleClass="profile-letter" text="A" />
+                    </StackPane>
+
+                </HBox>
+            </top>
+
+            <!-- PAGE BODY -->
+            <center>
+                <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                    <VBox spacing="18" styleClass="page-container">
+
+                        <!-- SUMMARY CARDS -->
+                        <HBox spacing="15">
+
+                            <VBox spacing="8" styleClass="summary-card" HBox.hgrow="ALWAYS">
+                                <Label styleClass="summary-label" text="TOTAL SPARE PARTS" />
+                                <Label styleClass="summary-value" text="85" />
+                                <Label styleClass="summary-note" text="Available part types" />
+                            </VBox>
+
+                            <VBox spacing="8" styleClass="summary-card" HBox.hgrow="ALWAYS">
+                                <Label styleClass="summary-label" text="AVAILABLE STOCK" />
+                                <Label styleClass="summary-value" text="320" />
+                                <Label styleClass="summary-note" text="Total stock quantity" />
+                            </VBox>
+
+                            <VBox spacing="8" styleClass="summary-card" HBox.hgrow="ALWAYS">
+                                <Label styleClass="summary-label" text="LOW STOCK ITEMS" />
+                                <Label styleClass="summary-value" text="08" />
+                                <Label styleClass="summary-note" text="Need stock replenishment" />
+                            </VBox>
+
+                        </HBox>
+
+                        <!-- SPARE PART FORM -->
+                        <VBox spacing="15" styleClass="content-panel">
+
+                            <VBox spacing="4">
+                                <Label styleClass="section-title" text="Spare Part Information" />
+                                <Label styleClass="section-subtitle" text="Add or update spare part details" />
+                            </VBox>
+
+                            <GridPane hgap="18" vgap="13">
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+
+
+                                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                                    <Label styleClass="field-label" text="Part ID" />
+
+                                    <HBox spacing="8">
+                                        <TextField fx:id="txtPartId" editable="false" promptText="Generate Part ID" styleClass="readonly-field" HBox.hgrow="ALWAYS" />
+
+                                        <Button onAction="#generatePartId" styleClass="generate-button" text="Generate ID" />
+                                    </HBox>
+
+                                </VBox>
+
+
+                                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label styleClass="field-label" text="Part Name" />
+                                    <TextField fx:id="txtPartName" promptText="Enter part name" styleClass="text-field" />
+                                </VBox>
+
+                                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label styleClass="field-label" text="Category" />
+                                    <ComboBox fx:id="cmbCategory" maxWidth="Infinity" promptText="Select category" styleClass="filter-combo" />
+                                </VBox>
+
+                                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Label styleClass="field-label" text="Compatible Device" />
+                                    <TextField fx:id="txtCompatibleDevice" promptText="Enter compatible device" styleClass="text-field" />
+                                </VBox>
+
+                                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                    <Label styleClass="field-label" text="Unit Price (LKR)" />
+                                    <TextField fx:id="txtUnitPrice" promptText="Enter unit price" styleClass="text-field" />
+                                </VBox>
+
+                                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <Label styleClass="field-label" text="Stock Quantity" />
+                                    <TextField fx:id="txtStockQuantity" promptText="Enter stock quantity" styleClass="text-field" />
+                                </VBox>
+
+                                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                    <Label styleClass="field-label" text="Minimum Stock Level" />
+                                    <TextField fx:id="txtMinmiumStock" promptText="Enter minimum stock level" styleClass="text-field" />
+                                </VBox>
+                        <rowConstraints>
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                        </rowConstraints>
+
+                            </GridPane>
+
+                            <HBox alignment="CENTER_RIGHT" spacing="10">
+                                <Button onAction="#clearFields" styleClass="clear-button" text="Clear" />
+
+                                <Button onAction="#restockPart" styleClass="update-button" text="Restock" />
+
+                                <Button onAction="#addPart" styleClass="primary-button" text="Add Spare Part" />
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- SPARE PARTS TABLE -->
+                        <VBox spacing="14" styleClass="content-panel">
+
+                            <VBox spacing="4">
+                                <Label styleClass="section-title" text="Spare Parts Inventory" />
+                                <Label styleClass="section-subtitle" text="View and manage all available spare parts" />
+                            </VBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                                <TextField fx:id="txtSearch" promptText="Search by Part ID or Name..." styleClass="search-field" HBox.hgrow="ALWAYS" />
+
+                                <ComboBox fx:id="cmbStockFilter" prefWidth="160" promptText="All Stock" styleClass="filter-combo" />
+
+                                <Button onAction="#searchPart" styleClass="primary-button" text="Search" />
+
+                            </HBox>
+
+                            <TableView fx:id="tblSpareParts"
+                                       prefHeight="300"
+                                       maxWidth="Infinity"
+                                       styleClass="parts-table"
+                                       VBox.vgrow="ALWAYS">
+
+                                <columns>
+
+                                    <TableColumn fx:id="colPartId" prefWidth="85" text="Part ID" />
+
+                                    <TableColumn fx:id="colPartName" prefWidth="145" text="Part Name" />
+
+                                    <TableColumn fx:id="colCategory" prefWidth="110" text="Category" />
+
+                                    <TableColumn fx:id="colDevice" prefWidth="145" text="Compatible Device" />
+
+                                    <TableColumn fx:id="colUnitPrice" prefWidth="105" text="Unit Price" />
+
+                                    <TableColumn fx:id="colQuantity" prefWidth="85" text="Quantity" />
+
+                                    <TableColumn fx:id="colMinStock" prefWidth="110" text="Minimum Stock" />
+
+                                    <TableColumn fx:id="colStockStatus" prefWidth="110" text="Stock Status" />
+
+                                    <TableColumn fx:id="colActions" prefWidth="110" text="Actions" />
+
+                                </columns>
+
+                            </TableView>
+
+                        </VBox>
+
+                    </VBox>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>
