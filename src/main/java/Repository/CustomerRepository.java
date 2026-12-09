@@ -19,7 +19,7 @@ public class CustomerRepository {
         CustomerEntity customer=new CustomerEntity();
         customer.setCustomerId(customerDTO.getCustomerId());
         customer.setName(customerDTO.getName());
-        customer.setEmail(customerDTO.getAdress());
+        customer.setEmail(customerDTO.getEmail());
         customer.setPhoneNumber(customerDTO.getPhoneNumber());
         customer.setAdress(customerDTO.getAdress());
 
@@ -38,5 +38,9 @@ public class CustomerRepository {
                 .mapToInt(id ->Integer.parseInt(id.substring(1)))
                 .max()
                 .orElse(0);
+    }
+    public List<CustomerEntity> getCustomerDetails(){
+        Session session=HibernateUtil.getSessionFactory().openSession();
+        return session.createQuery("FROM CustomerEntity",CustomerEntity.class).getResultList();
     }
 }
