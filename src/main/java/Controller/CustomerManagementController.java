@@ -108,6 +108,8 @@ public class CustomerManagementController implements Initializable {
 
         }
 
+        loadCustomers();
+
         txtCustomerId.clear();
         txtFullName.clear();
         txtEmail.clear();

@@ -1,13 +1,19 @@
 package Controller;
 
 import Scene.SceneManager;
+import Service.Impl.RepairRegistrationServiceImpl;
+import Service.RepairRegistrationService;
 import javafx.event.ActionEvent;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.fxml.Initializable;
+import javafx.scene.control.*;
 
-public class RepairRegistrationController {
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+
+public class RepairRegistrationController implements Initializable {
+
+    RepairRegistrationService service=new RepairRegistrationServiceImpl();
 
     public TextField txtRepairId;
     public DatePicker dpReceivedDate;
@@ -16,6 +22,7 @@ public class RepairRegistrationController {
     public TextField txtBrand;
     public TextField txtModel;
     public TextField txtSerialNumber;
+    public Label lblStatus;
     public TextArea txtReportedFault;
     public ComboBox cmbTechnician;
     public DatePicker dpEstimatedCompletion;
@@ -67,5 +74,30 @@ public class RepairRegistrationController {
 
     }
 
+    public  void genarateId(){
+        String id=service.generateRepairId();
+        txtRepairId.setText(id);
+    }
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        genarateId();
+        getDeviceTypes();
+        getCustomerNames();
+    }
 
+    public void getDeviceTypes(){
+
+        cmbDeviceType.getItems().clear();
+        List<String> deviceTypes=service.getAllDeviceTypes();
+        cmbDeviceType.getItems().addAll(deviceTypes);
+
+    }
+
+    public  void getCustomerNames(){
+        cmbCustomer.getItems().clear();
+        List<String> getCustomers=service.getAllCustomers();
+        cmbCustomer.getItems().addAll(getCustomers);
+
+
+    }
 }
