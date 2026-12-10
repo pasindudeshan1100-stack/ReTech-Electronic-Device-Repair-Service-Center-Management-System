@@ -2,6 +2,7 @@ package Service.Impl;
 
 import Repository.RepairRegistrationRepository;
 import Service.RepairRegistrationService;
+import dto.RepairDTO;
 
 import java.util.List;
 
@@ -22,5 +23,15 @@ public class RepairRegistrationServiceImpl implements RepairRegistrationService 
     @Override
     public List<String> getAllCustomers() {
         return repository.getCustomerNames();
+    }
+
+    @Override
+    public List<String> getTechnicianNames() {
+        return repository.getTechnicianNames();
+    }
+
+    @Override
+    public boolean addRepair(RepairDTO repairDTO) {
+        return repository.addRepair(repairDTO);
     }
 }

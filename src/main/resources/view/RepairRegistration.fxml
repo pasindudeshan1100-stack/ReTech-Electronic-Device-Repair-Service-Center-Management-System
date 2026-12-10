@@ -215,7 +215,7 @@
 
                                 <Label text="Assigned Technician" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                                <ComboBox fx:id="cmbTechnician" maxWidth="Infinity" promptText="Select technician" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbTechnician" editable="true" maxWidth="Infinity" promptText="Select or Type Technician" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
                                 <Label text="Estimated Completion Date" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
