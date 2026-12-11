@@ -108,6 +108,8 @@ public class CustomerManagementController implements Initializable {
 
         }
 
+        loadCustomers();
+
         txtCustomerId.clear();
         txtFullName.clear();
         txtEmail.clear();
@@ -204,11 +206,6 @@ public class CustomerManagementController implements Initializable {
         );
     }
     private void updateCustomer(CustomerDTO customerDTO){
-        txtCustomerId.setText(customerDTO.getCustomerId());
-        txtFullName.setText(customerDTO.getName());
-        txtEmail.setText(customerDTO.getEmail());
-        txtPhone.setText(customerDTO.getPhoneNumber());
-        txtAddress.setText(customerDTO.getAdress());
     }
     private void deleteCustomer(CustomerDTO customerDTO){
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
