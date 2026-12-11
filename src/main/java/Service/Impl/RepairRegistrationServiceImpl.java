@@ -3,7 +3,9 @@ package Service.Impl;
 import Repository.RepairRegistrationRepository;
 import Service.RepairRegistrationService;
 import dto.RepairDTO;
+import entity.RepairEntity;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class RepairRegistrationServiceImpl implements RepairRegistrationService {
@@ -33,5 +35,29 @@ public class RepairRegistrationServiceImpl implements RepairRegistrationService 
     @Override
     public boolean addRepair(RepairDTO repairDTO) {
         return repository.addRepair(repairDTO);
+    }
+
+    @Override
+    public List<RepairDTO> getAllRepairDetails() {
+        List<RepairEntity> repairEntityList=repository.getRepairDetails();
+        ArrayList<RepairDTO>repairList=new ArrayList<>();
+        repairEntityList.forEach(repairEntity -> {
+
+            RepairDTO repairDTO=new RepairDTO();
+            repairDTO.setRepairId(repairEntity.getRepairId());
+            repairDTO.setDeviceType(repairEntity.getDeviceType());
+            repairDTO.setModel(repairEntity.getModel());
+            repairDTO.setBrand(repairEntity.getBrand() );
+            repairDTO.setSerialNumber(repairEntity.getSerialNumber());
+            repairDTO.setReportedFault(repairEntity.getReportedFault());
+            repairDTO.setTechnician(repairEntity.getTechnician());
+            repairDTO.setStatus(repairEntity.getStatus());
+            repairDTO.setEstimatedCompletionDate(repairEntity.getEstimatedCompletionDate());
+            repairDTO.setReceivedDate(repairEntity.getReceivedDate());
+            repairDTO.setSeviceCharge(repairEntity.getSeviceCharge());
+            repairDTO.setCustomerName(repairEntity.getCustomerName());
+            repairList.add(repairDTO);
+        });
+        return repairList;
     }
 }
