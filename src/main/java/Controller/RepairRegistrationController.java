@@ -115,7 +115,7 @@ public class RepairRegistrationController implements Initializable {
         repairDTO.setDeviceType(String.valueOf(cmbDeviceType.getValue()));
         repairDTO.setBrand(txtBrand.getText().trim());
         repairDTO.setModel(txtModel.getText().trim());
-        repairDTO.setInitialStatus(lblStatus.getText().trim());
+        repairDTO.setStatus(lblStatus.getText());
         repairDTO.setReceivedDate(dpReceivedDate.getValue());
         repairDTO.setReportedFault(txtReportedFault.getText().trim());
         repairDTO.setEstimatedCompletionDate(dpEstimatedCompletion.getValue());

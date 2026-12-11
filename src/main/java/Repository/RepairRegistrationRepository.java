@@ -2,6 +2,7 @@ package Repository;
 
 import Util.HibernateUtil;
 import dto.RepairDTO;
+import entity.CustomerEntity;
 import entity.RepairEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -50,11 +51,15 @@ public class RepairRegistrationRepository {
         repairEntity.setTechnician(repairDTO.getTechnician());
         repairEntity.setReceivedDate(repairDTO.getReceivedDate());
         repairEntity.setEstimatedCompletionDate(repairDTO.getEstimatedCompletionDate());
-        repairEntity.setInitialStatus(repairDTO.getInitialStatus());
+        repairEntity.setStatus(repairDTO.getStatus());
         repairEntity.setReportedFault(repairDTO.getReportedFault());
         repairEntity.setSeviceCharge(repairDTO.getSeviceCharge());
         session.persist(repairEntity);
         transaction.commit();
         return  true;
+    }
+    public List<RepairEntity> getRepairDetails(){
+        Session session=HibernateUtil.getSessionFactory().openSession();
+        return session.createQuery("FROM RepairEntity", RepairEntity.class).getResultList();
     }
 }

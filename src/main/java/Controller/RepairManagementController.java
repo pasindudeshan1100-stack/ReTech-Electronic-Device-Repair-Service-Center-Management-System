@@ -1,20 +1,35 @@
 package Controller;
 
 import Scene.SceneManager;
+import Service.Impl.RepairRegistrationServiceImpl;
+import Service.RepairRegistrationService;
+import dto.CustomerDTO;
+import dto.RepairDTO;
 import javafx.event.ActionEvent;
+import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 
-public class RepairManagementController {
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+
+public class RepairManagementController implements Initializable {
+
+    RepairRegistrationService service=new RepairRegistrationServiceImpl();
     public TextField txtSearch;
     public ComboBox cmbStatusFilter;
-    public TableView tblRepairs;
-    public TableColumn colRepairId;
-    public TableColumn colCustomer;
-    public TableColumn colDevice;
-    public TableColumn colTechnician;
-    public TableColumn colReceivedDate;
-    public TableColumn colEstimatedDate;
-    public TableColumn colStatus;
+    public TableView<RepairDTO> tblRepairs;
+    public TableColumn<RepairDTO,String> colRepairId;
+    public TableColumn<RepairDTO,String> colCustomer;
+    public TableColumn<RepairDTO,String> colDevice;
+    public TableColumn<RepairDTO,String> colTechnician;
+    public TableColumn<RepairDTO,String> colReceivedDate;
+    public TableColumn<RepairDTO,String> colEstimatedDate;
+    public TableColumn<RepairDTO,String> colStatus;
+    public TableColumn <RepairDTO,Void>colAction;
     public TextField txtRepairId;
     public TextField txtCustomer;
     public TextField txtDevice;
@@ -22,7 +37,8 @@ public class RepairManagementController {
     public TextArea txtDiagnosis;
     public TextArea txtTechnicianNotes;
     public TextField txtServiceCharge;
-    public ComboBox cmbRepairStatus;
+    public ComboBox<String> cmbRepairStatus;
+
 
     public void goDashboard(ActionEvent actionEvent) {
         SceneManager.switchPage("/view/MainDashboard.fxml");
@@ -74,4 +90,104 @@ public class RepairManagementController {
 
     public void logout(ActionEvent actionEvent) {
     }
+
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        colRepairId.setCellValueFactory(new PropertyValueFactory<>("RepairId"));
+        colCustomer.setCellValueFactory(new PropertyValueFactory<>("customerName"));
+        colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
+        colTechnician.setCellValueFactory(new PropertyValueFactory<>("technician"));
+        colReceivedDate.setCellValueFactory(new PropertyValueFactory<>("receivedDate"));
+        colEstimatedDate.setCellValueFactory(new PropertyValueFactory<>("estimatedCompletionDate"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("Status"));
+       addActionButtons();
+       loadRepairDetails();
+
+        cmbRepairStatus.getItems().addAll(
+                "Received",
+                "Diagnosing",
+                "In Progress",
+                "Ready for Collection",
+                "Collected",
+                "Cancelled"
+        );
+
+    }
+
+    private void addActionButtons() {
+        colAction.setCellFactory(param ->new TableCell<>() {
+                    private final Button btnUpdate = new Button("✎");
+                    private final Button btnDelete = new Button("🗑");
+
+                    {
+                        btnUpdate.setStyle(
+                                "-fx-background-color: #E8F1FF;" +
+                                        "-fx-text-fill: #2563EB;" +
+                                        "-fx-font-size: 16px;" +
+                                        "-fx-font-weight: bold;" +
+                                        "-fx-background-radius: 6;" +
+                                        "-fx-cursor: hand;" +
+                                        "-fx-min-width: 35px;"
+                        );
+                        btnDelete.setStyle(
+                                "-fx-background-color: #FEECEC;" +
+                                        "-fx-text-fill: #DC2626;" +
+                                        "-fx-font-size: 16px;" +
+                                        "-fx-font-weight: bold;" +
+                                        "-fx-background-radius: 6;" +
+                                        "-fx-cursor: hand;" +
+                                        "-fx-min-width: 35px;"
+                        );
+
+                        btnUpdate.setOnAction(
+                                actionEvent -> {
+                                    RepairDTO repair = getTableView().getItems().get(getIndex());
+                                    updateRepair(repair);
+                                }
+                        );
+                        btnDelete.setOnAction(
+                                actionEvent -> {
+                                    RepairDTO repairDTO = getTableView().getItems().get(getIndex());
+                                    deleteRepair(repairDTO);
+                                }
+                        );
+
+                    }
+
+                    public void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+
+                        if (empty) {
+                            setGraphic(null);
+                        } else {
+                            HBox buttons = new HBox(8, btnUpdate, btnDelete);
+                            buttons.setAlignment(Pos.CENTER);
+                            setGraphic(buttons);
+                        }
+                    }
+
+
+                }
+        );
+    }
+
+   private  void updateRepair(RepairDTO repairDTO){
+        txtRepairId.setText(repairDTO.getRepairId());
+        txtCustomer.setText(repairDTO.getCustomerName());
+        txtDevice.setText(repairDTO.getDeviceType());
+        txtTechnician.setText(repairDTO.getTechnician());
+        cmbRepairStatus.setValue(repairDTO.getStatus());
+   }
+   private  void deleteRepair(RepairDTO repairDTO){
+
+   }
+    private void loadRepairDetails(){
+        List<RepairDTO> repairList=service.getAllRepairDetails();
+        tblRepairs.getItems().addAll(repairList);
+    }
+
+
+
+
 }

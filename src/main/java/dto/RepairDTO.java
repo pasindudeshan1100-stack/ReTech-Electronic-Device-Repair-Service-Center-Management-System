@@ -10,13 +10,13 @@ public class RepairDTO {
     private String brand;
     private  String model;
     private String serialNumber;
-    private String initialStatus;
+    private String Status;
     private String reportedFault;
     private String technician;
     private LocalDate estimatedCompletionDate;
     private Double seviceCharge;
 
-    public RepairDTO(String repairId, LocalDate receivedDate, String customerName, String deviceType, String brand, String model, String serialNumber,String initialStatus, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge) {
+    public RepairDTO(String repairId, LocalDate receivedDate, String customerName, String deviceType, String brand, String model, String serialNumber,String Status, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge) {
         this.RepairId = repairId;
         this.receivedDate = receivedDate;
         this.customerName = customerName;
@@ -24,7 +24,7 @@ public class RepairDTO {
         this.brand = brand;
         this.model = model;
         this.serialNumber = serialNumber;
-        this.initialStatus=initialStatus;
+        this.Status=Status;
         this.reportedFault = reportedFault;
         this.technician = technician;
         this.estimatedCompletionDate = estimatedCompletionDate;
@@ -62,12 +62,12 @@ public class RepairDTO {
         return deviceType;
     }
 
-    public String getInitialStatus() {
-        return initialStatus;
+    public String getStatus() {
+        return Status;
     }
 
-    public void setInitialStatus(String initialStatus) {
-        this.initialStatus = initialStatus;
+    public void setStatus(String status) {
+        Status = status;
     }
 
     public void setDeviceType(String deviceType) {
