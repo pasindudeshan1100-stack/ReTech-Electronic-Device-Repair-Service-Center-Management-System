@@ -1,15 +1,37 @@
+
 package dto;
 
 public class SparePartsDTO {
+
     private String partId;
-    private  String partName;
+    private String partName;
     private String category;
-    private  String compatibleDevice;
-    private  String unitPrice;
-    private String stockQuantity;
-    private String minimumStockLevel;
+    private String compatibleDevice;
+    private Double unitPrice;
+    private Integer stockQuantity;
+    private Integer minimumStockLevel;
+    private String stockStatus;
 
     public SparePartsDTO() {
+    }
+
+    public String getStockStatus() {
+
+        if (stockQuantity == null || minimumStockLevel == null) {
+            return "Unknown";
+        }
+
+        if (stockQuantity == 0) {
+            return "Out of Stock";
+        } else if (stockQuantity <= minimumStockLevel) {
+            return "Low Stock";
+        } else {
+            return "In Stock";
+        }
+    }
+
+    public void setStockStatus(String stockStatus) {
+        this.stockStatus = stockStatus;
     }
 
     public String getPartId() {
@@ -44,31 +66,36 @@ public class SparePartsDTO {
         this.compatibleDevice = compatibleDevice;
     }
 
-    public String getUnitPrice() {
+    public Double getUnitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(String unitPrice) {
+    public void setUnitPrice(Double unitPrice) {
         this.unitPrice = unitPrice;
     }
 
-    public String getStockQuantity() {
+    public Integer getStockQuantity() {
         return stockQuantity;
     }
 
-    public void setStockQuantity(String stockQuantity) {
+    public void setStockQuantity(Integer stockQuantity) {
         this.stockQuantity = stockQuantity;
     }
 
-    public String getMinimumStockLevel() {
+    public Integer getMinimumStockLevel() {
         return minimumStockLevel;
     }
 
-    public void setMinimumStockLevel(String minimumStockLevel) {
+    public void setMinimumStockLevel(Integer minimumStockLevel) {
         this.minimumStockLevel = minimumStockLevel;
     }
 
-    public SparePartsDTO(String partId, String partName, String category, String compatibleDevice, String unitPrice, String stockQuantity, String minimumStockLevel) {
+
+    public SparePartsDTO(String partId, String partName,
+                         String category, String compatibleDevice,
+                         Double unitPrice, Integer stockQuantity,
+                         Integer minimumStockLevel) {
+
         this.partId = partId;
         this.partName = partName;
         this.category = category;

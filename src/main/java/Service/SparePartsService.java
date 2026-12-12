@@ -9,4 +9,5 @@ public interface SparePartsService {
     boolean addSpareParts(SparePartsDTO sparePartsDTO);
     String generateId();
     List<String> getAllCategory();
+    List<SparePartsDTO> getAllSparePartsDetails();
 }
