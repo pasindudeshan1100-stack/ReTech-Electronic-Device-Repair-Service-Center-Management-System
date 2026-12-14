@@ -9,14 +9,24 @@ import jakarta.persistence.Table;
 public class SparePartsEntity {
     @Id
     private String partId;
-    private  String partName;
+    private String partName;
     private String category;
-    private  String compatibleDevice;
-    private  String unitPrice;
-    private String stockQuantity;
-    private String minimumStockLevel;
+    private String compatibleDevice;
+    private Double unitPrice;
+    private Integer stockQuantity;
+    private Integer minimumStockLevel;
 
     public SparePartsEntity() {
+    }
+
+    public SparePartsEntity(String partId, String partName, String category, String compatibleDevice, Double unitPrice, Integer stockQuantity, Integer minimumStockLevel) {
+        this.partId = partId;
+        this.partName = partName;
+        this.category = category;
+        this.compatibleDevice = compatibleDevice;
+        this.unitPrice = unitPrice;
+        this.stockQuantity = stockQuantity;
+        this.minimumStockLevel = minimumStockLevel;
     }
 
     public String getPartId() {
@@ -51,37 +61,27 @@ public class SparePartsEntity {
         this.compatibleDevice = compatibleDevice;
     }
 
-    public String getUnitPrice() {
+    public Double getUnitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(String unitPrice) {
+    public void setUnitPrice(Double unitPrice) {
         this.unitPrice = unitPrice;
     }
 
-    public String getStockQuantity() {
+    public Integer getStockQuantity() {
         return stockQuantity;
     }
 
-    public void setStockQuantity(String stockQuantity) {
+    public void setStockQuantity(Integer stockQuantity) {
         this.stockQuantity = stockQuantity;
     }
 
-    public String getMinimumStockLevel() {
+    public Integer getMinimumStockLevel() {
         return minimumStockLevel;
     }
 
-    public void setMinimumStockLevel(String minimumStockLevel) {
-        this.minimumStockLevel = minimumStockLevel;
-    }
-
-    public SparePartsEntity(String partId, String partName, String category, String compatibleDevice, String unitPrice, String stockQuantity, String minimumStockLevel) {
-        this.partId = partId;
-        this.partName = partName;
-        this.category = category;
-        this.compatibleDevice = compatibleDevice;
-        this.unitPrice = unitPrice;
-        this.stockQuantity = stockQuantity;
+    public void setMinimumStockLevel(Integer minimumStockLevel) {
         this.minimumStockLevel = minimumStockLevel;
     }
 }
