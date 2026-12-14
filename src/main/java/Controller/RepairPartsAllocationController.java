@@ -4,6 +4,7 @@ import Scene.SceneManager;
 import Service.Impl.RepairPartsAllocationServiceImpl;
 import Service.RepairPartsAllocationService;
 import dto.RepairDTO;
+import dto.SparePartsDTO;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -116,6 +117,7 @@ public class RepairPartsAllocationController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         getRepairId();
+        getSparePartsId();
     }
 
     public  void getRepairId(){
@@ -124,4 +126,29 @@ public class RepairPartsAllocationController implements Initializable {
         cmbRepairId.getItems().addAll(getRepair);
     }
 
+    public void loadCustomerDetails(ActionEvent actionEvent) {
+
+    }
+
+    public void loadSparePartsDetails(ActionEvent actionEvent) {
+        String partid=cmbPartId.getValue().toString();
+        SparePartsDTO sparePartsDTO=service.searchPartsDetails(partid);
+        if (sparePartsDTO != null){
+           txtPartName.setText(sparePartsDTO.getPartName());
+           txtAvailableQuantity.setText(String.valueOf(sparePartsDTO.getStockQuantity()));
+           txtUnitPrice.setText(String.valueOf(sparePartsDTO.getUnitPrice()));
+
+        }else {
+            showAlert(Alert.AlertType.WARNING,
+                    "Spare Part not found!");
+
+        }
+
+    }
+    public void getSparePartsId(){
+        cmbPartId.getItems().clear();
+        List<String> getPart=service.getSparePartId();
+        cmbPartId.getItems().addAll(getPart);
+
+    }
 }

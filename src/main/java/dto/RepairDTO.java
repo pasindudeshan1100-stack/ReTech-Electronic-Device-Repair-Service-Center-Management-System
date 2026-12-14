@@ -15,20 +15,40 @@ public class RepairDTO {
     private String technician;
     private LocalDate estimatedCompletionDate;
     private Double seviceCharge;
+    private String diagnosis;
+    private String technicianNotes;
 
-    public RepairDTO(String repairId, LocalDate receivedDate, String customerName, String deviceType, String brand, String model, String serialNumber,String Status, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge) {
-        this.RepairId = repairId;
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    public void setDiagnosis(String diagnosis) {
+        this.diagnosis = diagnosis;
+    }
+
+    public String getTechnicianNotes() {
+        return technicianNotes;
+    }
+
+    public void setTechnicianNotes(String technicianNotes) {
+        this.technicianNotes = technicianNotes;
+    }
+
+    public RepairDTO(String repairId, LocalDate receivedDate, String customerName, String deviceType, String brand, String model, String serialNumber, String status, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge, String diagnosis, String technicianNotes) {
+        RepairId = repairId;
         this.receivedDate = receivedDate;
         this.customerName = customerName;
         this.deviceType = deviceType;
         this.brand = brand;
         this.model = model;
         this.serialNumber = serialNumber;
-        this.Status=Status;
+        Status = status;
         this.reportedFault = reportedFault;
         this.technician = technician;
         this.estimatedCompletionDate = estimatedCompletionDate;
         this.seviceCharge = seviceCharge;
+        this.diagnosis = diagnosis;
+        this.technicianNotes = technicianNotes;
     }
 
     public RepairDTO() {
