@@ -21,7 +21,7 @@ public class SparePartsRepository {
         sparePartsEntity.setCompatibleDevice(sparePartsDTO.getCompatibleDevice());
         sparePartsEntity.setStockQuantity(Integer.valueOf(String.valueOf(sparePartsDTO.getStockQuantity())));
         sparePartsEntity.setMinimumStockLevel(Integer.valueOf(String.valueOf(sparePartsDTO.getMinimumStockLevel())));
-        sparePartsEntity.setUnitPrice(Double.valueOf(String.valueOf(sparePartsDTO.getUnitPrice())));
+        sparePartsEntity.setUnitPrice(sparePartsDTO.getUnitPrice());
         session.persist(sparePartsEntity);
         transaction.commit();
         return true;
