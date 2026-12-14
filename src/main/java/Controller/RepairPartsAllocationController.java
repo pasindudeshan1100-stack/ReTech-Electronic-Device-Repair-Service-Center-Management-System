@@ -1,11 +1,20 @@
 package Controller;
 
 import Scene.SceneManager;
+import Service.Impl.RepairPartsAllocationServiceImpl;
+import Service.RepairPartsAllocationService;
+import dto.RepairDTO;
 import javafx.event.ActionEvent;
+import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
-public class RepairPartsAllocationController {
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
 
+public class RepairPartsAllocationController implements Initializable {
+
+    RepairPartsAllocationService service=new RepairPartsAllocationServiceImpl();
     public ComboBox cmbRepairId;
     public TextField txtCustomer;
     public TextField txtDevice;
@@ -61,6 +70,32 @@ public class RepairPartsAllocationController {
 
 
     public void loadRepair(ActionEvent actionEvent) {
+        String RepairId= cmbRepairId.getValue().toString();
+
+        if (RepairId.isEmpty()){
+            showAlert(Alert.AlertType.WARNING,
+                    "Please enter Customer ID!");
+            return;
+        }
+        RepairDTO repairDTO=service.searchRepairDetails(RepairId);
+
+        if (repairDTO != null){
+            txtCustomer.setText(repairDTO.getCustomerName());
+            txtDevice.setText(repairDTO.getDeviceType());
+            txtRepairStatus.setText(repairDTO.getStatus());
+
+        }else {
+            showAlert(Alert.AlertType.WARNING,
+                    "Customer not found!");
+
+        }
+    }
+
+    private void showAlert(Alert.AlertType alertType, String s) {
+        Alert alert = new Alert(alertType);
+        alert.setHeaderText(null);
+        alert.setContentText(s);
+        alert.showAndWait();
     }
 
     public void addPart(ActionEvent actionEvent) {
@@ -77,4 +112,16 @@ public class RepairPartsAllocationController {
 
     public void logout(ActionEvent actionEvent) {
     }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        getRepairId();
+    }
+
+    public  void getRepairId(){
+        cmbRepairId.getItems().clear();
+        List<String> getRepair=service.getRepairId();
+        cmbRepairId.getItems().addAll(getRepair);
+    }
+
 }
