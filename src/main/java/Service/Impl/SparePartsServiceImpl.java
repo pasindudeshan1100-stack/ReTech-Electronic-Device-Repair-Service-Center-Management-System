@@ -40,9 +40,9 @@ public class SparePartsServiceImpl implements SparePartsService {
             sparePartsDTO.setPartId(sparePartsEntity.getPartId());
             sparePartsDTO.setCompatibleDevice(sparePartsEntity.getCompatibleDevice());
             sparePartsDTO.setCategory(sparePartsEntity.getCategory());
-            sparePartsDTO.setUnitPrice(Double.valueOf(sparePartsEntity.getUnitPrice().replace(",", "")));
-            sparePartsDTO.setStockQuantity(Integer.valueOf(sparePartsEntity.getStockQuantity()));
-            sparePartsDTO.setMinimumStockLevel(Integer.valueOf(sparePartsEntity.getMinimumStockLevel()));
+            sparePartsDTO.setUnitPrice(sparePartsEntity.getUnitPrice());
+            sparePartsDTO.setStockQuantity(sparePartsEntity.getStockQuantity());
+            sparePartsDTO.setMinimumStockLevel(sparePartsEntity.getMinimumStockLevel());
 
             spareParts.add(sparePartsDTO);
                 }

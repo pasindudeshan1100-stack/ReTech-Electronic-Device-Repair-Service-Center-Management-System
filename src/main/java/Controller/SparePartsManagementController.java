@@ -161,7 +161,7 @@ public class SparePartsManagementController implements Initializable {
         colCategory.setCellValueFactory(new  PropertyValueFactory<>("category"));
         colQuantity.setCellValueFactory(new PropertyValueFactory<>("stockQuantity"));
         colStockStatus.setCellValueFactory(new PropertyValueFactory<>("stockStatus"));
-
+        addActionButtons();
         getAllSparePartDetails();
         getCategory();
     }
