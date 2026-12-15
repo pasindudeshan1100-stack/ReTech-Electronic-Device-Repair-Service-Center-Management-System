@@ -3,11 +3,14 @@ package Controller;
 import Scene.SceneManager;
 import Service.Impl.RepairPartsAllocationServiceImpl;
 import Service.RepairPartsAllocationService;
+import dto.AllocatedPartsDTO;
 import dto.RepairDTO;
 import dto.SparePartsDTO;
+import entity.AllocatedPartsEntity;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.net.URL;
 import java.util.List;
@@ -25,12 +28,12 @@ public class RepairPartsAllocationController implements Initializable {
     public TextField txtAvailableQuantity;
     public TextField txtUnitPrice;
     public TextField txtAllocateQuantity;
-    public TableView tblAllocatedParts;
-    public TableColumn colPartId;
-    public TableColumn colPartName;
-    public TableColumn colQuantity;
-    public TableColumn colUnitPrice;
-    public TableColumn colTotal;
+    public TableView<AllocatedPartsDTO> tblAllocatedParts;
+    public TableColumn<AllocatedPartsDTO,String> colPartId;
+    public TableColumn<AllocatedPartsDTO,String> colPartName;
+    public TableColumn<AllocatedPartsDTO,Integer> colQuantity;
+    public TableColumn<AllocatedPartsDTO,Double> colUnitPrice;
+    public TableColumn<AllocatedPartsDTO,Double> colTotal;
     public Label lblTotalAmount;
 
     public void goDashboard(ActionEvent actionEvent) {
@@ -100,6 +103,41 @@ public class RepairPartsAllocationController implements Initializable {
     }
 
     public void addPart(ActionEvent actionEvent) {
+
+        AllocatedPartsDTO allocatedPartsDTO = new AllocatedPartsDTO();
+
+        allocatedPartsDTO.setRepairId(String.valueOf(cmbRepairId.getValue()));
+        allocatedPartsDTO.setPartId(String.valueOf(cmbPartId.getValue()));
+        allocatedPartsDTO.setPartName(txtPartName.getText().trim());
+
+        int quantity = Integer.parseInt(txtAllocateQuantity.getText());
+        double unitPrice = Double.parseDouble(txtUnitPrice.getText());
+
+        double total = quantity * unitPrice;
+
+        allocatedPartsDTO.setQuantity(quantity);
+        allocatedPartsDTO.setUnitPrice(unitPrice);
+        allocatedPartsDTO.setTotal(total);
+
+        boolean isAdded = service.addAllocatedParts(allocatedPartsDTO);
+
+        if (isAdded) {
+
+            new Alert(Alert.AlertType.INFORMATION,
+                    "Spare Part Added Successfully!").show();
+
+            tblAllocatedParts.getItems().addAll(allocatedPartsDTO);
+
+            cmbPartId.setValue(null);
+            txtPartName.clear();
+            txtAvailableQuantity.clear();
+            txtUnitPrice.clear();
+            txtAllocateQuantity.clear();
+
+        } else {
+            new Alert(Alert.AlertType.ERROR,
+                    "Failed to add Spare Part").show();
+        }
     }
 
     public void removePart(ActionEvent actionEvent) {
@@ -109,6 +147,9 @@ public class RepairPartsAllocationController implements Initializable {
     }
 
     public void allocateParts(ActionEvent actionEvent) {
+
+
+
     }
 
     public void logout(ActionEvent actionEvent) {
@@ -116,9 +157,15 @@ public class RepairPartsAllocationController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
         getRepairId();
         getSparePartsId();
-    }
+
+   }
 
     public  void getRepairId(){
         cmbRepairId.getItems().clear();
@@ -126,12 +173,8 @@ public class RepairPartsAllocationController implements Initializable {
         cmbRepairId.getItems().addAll(getRepair);
     }
 
-    public void loadCustomerDetails(ActionEvent actionEvent) {
-
-    }
-
     public void loadSparePartsDetails(ActionEvent actionEvent) {
-        String partid=cmbPartId.getValue().toString();
+        String partid= String.valueOf(cmbPartId.getValue());
         SparePartsDTO sparePartsDTO=service.searchPartsDetails(partid);
         if (sparePartsDTO != null){
            txtPartName.setText(sparePartsDTO.getPartName());
@@ -150,5 +193,9 @@ public class RepairPartsAllocationController implements Initializable {
         List<String> getPart=service.getSparePartId();
         cmbPartId.getItems().addAll(getPart);
 
+    }
+    private  void loadAllocatedPartsDetails(){
+        List<AllocatedPartsDTO> allocatedPartsList=service.getAllocatedPartsDetails();
+        tblAllocatedParts.getItems().addAll(allocatedPartsList);
     }
 }

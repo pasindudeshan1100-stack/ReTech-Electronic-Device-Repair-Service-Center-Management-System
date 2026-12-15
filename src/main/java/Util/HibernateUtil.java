@@ -1,9 +1,6 @@
 package Util;
 
-import entity.CustomerEntity;
-import entity.LoginEntity;
-import entity.RepairEntity;
-import entity.SparePartsEntity;
+import entity.*;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -16,6 +13,8 @@ public class HibernateUtil {
             .addAnnotatedClass(CustomerEntity.class)
             .addAnnotatedClass(RepairEntity.class)
             .addAnnotatedClass(SparePartsEntity.class)
+            .addAnnotatedClass(AllocatedPartsEntity.class)
+            .addAnnotatedClass(repairAllocationEntity.class)
             .buildSessionFactory();
     public static  SessionFactory getSessionFactory(){
         return sessionFactory;
