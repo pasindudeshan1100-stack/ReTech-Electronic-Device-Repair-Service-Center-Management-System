@@ -12,6 +12,7 @@ public class SparePartsDTO {
     private Integer minimumStockLevel;
     private String stockStatus;
 
+
     public SparePartsDTO() {
     }
 
