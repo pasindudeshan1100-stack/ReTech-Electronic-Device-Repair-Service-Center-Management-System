@@ -2,14 +2,14 @@ package dto;
 
 import java.time.LocalDate;
 
-public class repairAllocationDTO {
+public class RepairAllocationDTO {
 
     private  Integer allocationId;
     private  String repairId;
     private Double grandTotal;
     private LocalDate allocatedDate;
 
-    public repairAllocationDTO() {
+    public RepairAllocationDTO() {
     }
 
     public Integer getAllocationId() {
@@ -44,7 +44,7 @@ public class repairAllocationDTO {
         this.allocatedDate = allocatedDate;
     }
 
-    public repairAllocationDTO(Integer allocationId, String repairId, Double grandTotal, LocalDate allocatedDate) {
+    public RepairAllocationDTO(Integer allocationId, String repairId, Double grandTotal, LocalDate allocatedDate) {
         this.allocationId = allocationId;
         this.repairId = repairId;
         this.grandTotal = grandTotal;

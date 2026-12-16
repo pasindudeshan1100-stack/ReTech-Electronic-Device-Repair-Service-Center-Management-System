@@ -2,7 +2,9 @@ package Repository;
 
 import Util.HibernateUtil;
 import dto.AllocatedPartsDTO;
+import dto.RepairAllocationDTO;
 import entity.AllocatedPartsEntity;
+import entity.repairAllocationEntity;
 import entity.RepairEntity;
 import entity.SparePartsEntity;
 import org.hibernate.Session;
@@ -63,4 +65,31 @@ public class RepairPartsAllocationRepository {
         return session.createQuery("FROM AllocatedPartsEntity", AllocatedPartsEntity.class).getResultList();
 
      }
+
+     public boolean saveAllocation(RepairAllocationDTO repairAllocationDTO){
+       try {
+           Session session = HibernateUtil.getSessionFactory().openSession();
+           Transaction transaction = session.beginTransaction();
+           repairAllocationEntity repairAllocationEntity = new repairAllocationEntity();
+           repairAllocationEntity.setRepairId(repairAllocationDTO.getRepairId());
+           repairAllocationEntity.setGrandTotal(repairAllocationDTO.getGrandTotal());
+           repairAllocationEntity.setAllocatedDate(repairAllocationDTO.getAllocatedDate());
+           session.persist(repairAllocationEntity);
+           transaction.commit();
+           return true;
+       } catch (Exception e) {
+           throw new RuntimeException(e);
+       }
+
+     }
+
+     public Double getGrandTotal(String repairId){
+        Session session=HibernateUtil.getSessionFactory().openSession();
+        String HQL="SELECT grandTotal FROM repairAllocationEntity WHERE repairId = :repairId";
+        return session.createQuery(HQL,Double.class)
+                .setParameter("repairId",repairId)
+                .setMaxResults(1)
+                .uniqueResult();
+
+    }
 }

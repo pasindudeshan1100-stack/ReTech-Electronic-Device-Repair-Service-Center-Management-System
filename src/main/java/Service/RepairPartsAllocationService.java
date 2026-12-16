@@ -1,6 +1,7 @@
 package Service;
 
 import dto.AllocatedPartsDTO;
+import dto.RepairAllocationDTO;
 import dto.RepairDTO;
 import dto.SparePartsDTO;
 import entity.AllocatedPartsEntity;
@@ -15,5 +16,8 @@ public interface RepairPartsAllocationService {
     boolean reducestock(String partId,int usedQuantity);
     boolean addAllocatedParts(AllocatedPartsDTO allocatedPartsDTO);
     List<AllocatedPartsDTO> getAllocatedPartsDetails();
+    Double getGrandTotal(String repairId);
+    boolean saveAllocation(RepairAllocationDTO repairAllocationDTO);
+
 
 }

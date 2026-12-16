@@ -3,6 +3,7 @@ package Service.Impl;
 import Repository.RepairPartsAllocationRepository;
 import Service.RepairPartsAllocationService;
 import dto.AllocatedPartsDTO;
+import dto.RepairAllocationDTO;
 import dto.RepairDTO;
 import dto.SparePartsDTO;
 import entity.AllocatedPartsEntity;
@@ -89,6 +90,16 @@ public class RepairPartsAllocationServiceImpl implements RepairPartsAllocationSe
 
                 );
         return allocatedPartsList;
+    }
+
+    @Override
+    public Double getGrandTotal(String repairId) {
+        return repository.getGrandTotal(repairId);
+    }
+
+    @Override
+    public boolean saveAllocation(RepairAllocationDTO repairAllocationDTO) {
+        return repository.saveAllocation(repairAllocationDTO);
     }
 
 

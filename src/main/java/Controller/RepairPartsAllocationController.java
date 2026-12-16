@@ -4,15 +4,16 @@ import Scene.SceneManager;
 import Service.Impl.RepairPartsAllocationServiceImpl;
 import Service.RepairPartsAllocationService;
 import dto.AllocatedPartsDTO;
+import dto.RepairAllocationDTO;
 import dto.RepairDTO;
 import dto.SparePartsDTO;
-import entity.AllocatedPartsEntity;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -78,7 +79,7 @@ public class RepairPartsAllocationController implements Initializable {
 
         if (RepairId.isEmpty()){
             showAlert(Alert.AlertType.WARNING,
-                    "Please enter Customer ID!");
+                    "Please enter Repair ID!");
             return;
         }
         RepairDTO repairDTO=service.searchRepairDetails(RepairId);
@@ -144,11 +145,49 @@ public class RepairPartsAllocationController implements Initializable {
     }
 
     public void clearFields(ActionEvent actionEvent) {
+    tblAllocatedParts.getItems().clear();
+        lblTotalAmount.setText("LKR " + 0.00);
     }
 
     public void allocateParts(ActionEvent actionEvent) {
 
+        if (tblAllocatedParts.getItems().isEmpty()){
+            showAlert(Alert.AlertType.WARNING, "No Spare Parts Added!");
+            return;
 
+        }
+        String repairId= String.valueOf(cmbRepairId.getValue());
+        double grandTotal=0;
+        for (AllocatedPartsDTO allocatedPartsDTO:tblAllocatedParts.getItems()){
+            grandTotal+=allocatedPartsDTO.getTotal();
+        }
+        for (AllocatedPartsDTO allocatedPartsDTO:tblAllocatedParts.getItems()){
+            boolean result=service.reducestock(
+                    allocatedPartsDTO.getPartId(),
+                    allocatedPartsDTO.getQuantity()
+            );
+            if (!result){
+                showAlert(Alert.AlertType.ERROR,
+                        "Stock reduction failed for Part ID: " + allocatedPartsDTO.getPartId());
+                return;
+            }
+            RepairAllocationDTO allocationDTO=new RepairAllocationDTO();
+            allocationDTO.setRepairId(repairId);
+            allocationDTO.setGrandTotal(grandTotal);
+            allocationDTO.setAllocatedDate(LocalDate.now());
+            boolean saved=service.saveAllocation(allocationDTO);
+
+            if (saved){
+                Double Total=service.getGrandTotal(repairId);
+
+                lblTotalAmount.setText(String.format("LKR. %.2f",grandTotal));
+
+            }else {
+                showAlert(Alert.AlertType.ERROR,
+                        "Grand Total Save Failed!");
+            }
+
+        }
 
     }
 
