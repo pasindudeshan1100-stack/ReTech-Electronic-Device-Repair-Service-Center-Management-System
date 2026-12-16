@@ -2,10 +2,14 @@ package Controller;
 
 import Scene.SceneManager;
 import javafx.event.ActionEvent;
+import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
 
-public class PaymentController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class PaymentController implements Initializable {
 
     public ComboBox cmbRepairId;
     public TextField txtCustomer;
@@ -67,6 +71,10 @@ public class PaymentController {
     }
 
     public void loadRepair(ActionEvent actionEvent) {
+        String repairId=cmbRepairId.getValue().toString();
+        if (repairId.isEmpty()){
+
+        }
     }
 
     public void calculateChange(ActionEvent actionEvent) {
@@ -85,5 +93,10 @@ public class PaymentController {
     }
 
     public void exportPDF(ActionEvent actionEvent) {
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
     }
 }
