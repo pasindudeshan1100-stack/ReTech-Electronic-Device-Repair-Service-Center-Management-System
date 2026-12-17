@@ -21,6 +21,7 @@ public class RepairEntity {
     private String reportedFault;
     private String technician;
     private LocalDate estimatedCompletionDate;
+    private LocalDate completedDate;
     private Double seviceCharge;
     private String diagnosis;
     private String technicianNotes;
@@ -44,7 +45,7 @@ public class RepairEntity {
         this.technicianNotes = technicianNotes;
     }
 
-    public RepairEntity(String repairId, LocalDate receivedDate, String customerName, String deviceType, String brand, String model, String serialNumber, String status, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge, String diagnosis, String technicianNotes) {
+    public RepairEntity(String repairId, LocalDate receivedDate,LocalDate completedDate, String customerName, String deviceType, String brand, String model, String serialNumber, String status, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge, String diagnosis, String technicianNotes) {
         RepairId = repairId;
         this.receivedDate = receivedDate;
         this.customerName = customerName;
@@ -58,6 +59,7 @@ public class RepairEntity {
         this.estimatedCompletionDate = estimatedCompletionDate;
         this.seviceCharge = seviceCharge;
         this.diagnosis = diagnosis;
+        this.completedDate=completedDate;
         this.technicianNotes = technicianNotes;
     }
 
@@ -155,5 +157,13 @@ public class RepairEntity {
 
     public void setStatus(String status) {
         Status = status;
+    }
+
+    public LocalDate getCompletedDate() {
+        return completedDate;
+    }
+
+    public void setCompletedDate(LocalDate completedDate) {
+        this.completedDate = completedDate;
     }
 }
