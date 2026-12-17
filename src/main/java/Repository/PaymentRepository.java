@@ -25,4 +25,11 @@ public class PaymentRepository {
             throw new RuntimeException(e);
         }
     }
+    public Double getServiceCharge(String repairId){
+        Session session=HibernateUtil.getSessionFactory().openSession();
+        String HQL=" SELECT seviceCharge from RepairEntity WHERE repairId= :repairId";
+        return session.createQuery(HQL,Double.class)
+                .setParameter("repairId",repairId)
+                .uniqueResult();
+    }
 }

@@ -112,8 +112,12 @@ public class PaymentController implements Initializable {
 
         List<AllocatedPartsDTO> list=paymentService.getAllocatedPartsDetails(repairId);
         ObservableList<AllocatedPartsDTO> observableList= FXCollections.observableArrayList(list);
-
         tblInvoiceParts.setItems(observableList);
+
+        Double serviceCharge=paymentService.getServiceCharge(repairId);
+        if (serviceCharge != null){
+            txtServiceCharge.setText(String.valueOf(serviceCharge));
+        }
         calculatePartsTotal();
     }
     public  void getRepairId(){
@@ -123,30 +127,92 @@ public class PaymentController implements Initializable {
     }
 
     public void calculateChange(ActionEvent actionEvent) {
+        try {
+            if (fullPayement<=0){
+                new Alert(Alert.AlertType.ERROR,"Please calculate Grand Total first!");
+            }
+            String amountText=txtAmountPaid.getText().trim();
+            if (amountText.isEmpty()){
+                new Alert(Alert.AlertType.ERROR,"Please enter Amount Paid!");
+                return;
+            }
+            double amountPaid= Double.parseDouble(amountText);
+
+            if (amountPaid <0){
+                new Alert(Alert.AlertType.ERROR,"Amount Paid cannot be negative");
+                return;
+            }
+            if (amountPaid < fullPayement){
+                txtChange.setText("0.00");
+                lblPaymentMessage.setText(
+                        String.format("Balance Due: LKR %.2f",fullPayement-amountPaid));
+                return;
+            }
+            Double change=amountPaid-fullPayement;
+            txtChange.setText(String.format("%.2f",change));
+            lblPaymentMessage.setText(
+                    "Your Payment Successfully\n" +
+                            "Invoice ID: " + txtInvoiceId.getText() +
+                            "\nGrand Total: LKR " + String.format("%.2f", fullPayement)+
+                            "\nChange: LKR" +String.format("%.2f",change) +
+                            "\nPayment Method: " + cmbPaymentMethod.getValue()
+            );
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR,"Please enter a valid Amount Paid!");
+        }
     }
 
     public void calculateTotal(ActionEvent actionEvent) {
-
-        String serviceChargeText=txtServiceCharge.getText().trim();
-        if(serviceChargeText.isEmpty()){
-            new Alert(Alert.AlertType.ERROR,"Please enter the Service Charge !");
-
-            return;
-        }
+    try {
+        String serviceChargeText = txtServiceCharge.getText().trim();
         double serviceCharge = Double.parseDouble(serviceChargeText);
-        if (serviceCharge <0){
-            new Alert(Alert.AlertType.ERROR,"Service Charge cannot be negative!");
+        if (serviceCharge < 0) {
+            new Alert(Alert.AlertType.ERROR, "Service Charge cannot be negative!");
             return;
         }
-        fullPayement=partsTotal+serviceCharge;
-        txtGrandTotal.setText(String.format("LKR %.2f",fullPayement));
+        fullPayement = partsTotal + serviceCharge;
+        txtGrandTotal.setText(String.format("LKR %.2f", fullPayement));
         lblPaymentMessage.setText("Grand Total calculated successfully.");
-
+    } catch (Exception e) {
+        new Alert(Alert.AlertType.ERROR,"Invalid Input. Please enter a valid Service Charge!");
+    }
 
 
     }
 
     public void clearFields(ActionEvent actionEvent) {
+        cmbRepairId.getSelectionModel().clearSelection();
+
+        txtCustomer.clear();
+        txtDevice.clear();
+
+        txtAmountPaid.clear();
+        txtServiceCharge.clear();
+
+        txtChange.setText("0.00");
+
+        cmbPaymentMethod.getSelectionModel().clearSelection();
+
+        tblInvoiceParts.getItems().clear();
+
+        partsTotal = 0;
+        fullPayement = 0;
+
+        lblPartsTotal.setText("LKR 0.00");
+        lblSummaryParts.setText("LKR 0.00");
+        txtGrandTotal.setText("LKR 0.00");
+
+        lblPaymentMessage.setText("");
+
+        txtInvoiceId.setText(
+                "INV-" + System.currentTimeMillis()
+        );
+
+        lblInvoiceDate.setText(
+                LocalDate.now().format(
+                        DateTimeFormatter.ofPattern("yyyy-MM-dd")
+                )
+        );
     }
 
     public void saveInvoice(ActionEvent actionEvent) {

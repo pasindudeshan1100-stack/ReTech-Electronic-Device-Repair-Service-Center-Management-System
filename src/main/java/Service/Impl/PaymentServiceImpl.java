@@ -29,4 +29,9 @@ public class PaymentServiceImpl implements PaymentService {
         );
         return allocatedPartsList;
     }
+
+    @Override
+    public Double getServiceCharge(String repairId) {
+        return repository.getServiceCharge(repairId);
+    }
 }
