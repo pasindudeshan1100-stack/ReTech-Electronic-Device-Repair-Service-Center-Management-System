@@ -14,6 +14,7 @@ public class RepairDTO {
     private String reportedFault;
     private String technician;
     private LocalDate estimatedCompletionDate;
+    private LocalDate completedDate;
     private Double seviceCharge;
     private String diagnosis;
     private String technicianNotes;
@@ -30,11 +31,19 @@ public class RepairDTO {
         return technicianNotes;
     }
 
+    public LocalDate getCompletedDate() {
+        return completedDate;
+    }
+
+    public void setCompletedDate(LocalDate completedDate) {
+        this.completedDate = completedDate;
+    }
+
     public void setTechnicianNotes(String technicianNotes) {
         this.technicianNotes = technicianNotes;
     }
 
-    public RepairDTO(String repairId, LocalDate receivedDate, String customerName, String deviceType, String brand, String model, String serialNumber, String status, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge, String diagnosis, String technicianNotes) {
+    public RepairDTO(String repairId, LocalDate receivedDate,LocalDate completedDate, String customerName, String deviceType, String brand, String model, String serialNumber, String status, String reportedFault, String technician, LocalDate estimatedCompletionDate, Double seviceCharge, String diagnosis, String technicianNotes) {
         RepairId = repairId;
         this.receivedDate = receivedDate;
         this.customerName = customerName;
@@ -46,6 +55,7 @@ public class RepairDTO {
         this.reportedFault = reportedFault;
         this.technician = technician;
         this.estimatedCompletionDate = estimatedCompletionDate;
+        this.completedDate=completedDate;
         this.seviceCharge = seviceCharge;
         this.diagnosis = diagnosis;
         this.technicianNotes = technicianNotes;

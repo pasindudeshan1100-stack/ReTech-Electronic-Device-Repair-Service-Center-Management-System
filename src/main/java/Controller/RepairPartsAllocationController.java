@@ -1,3 +1,4 @@
+
 package Controller;
 
 import Scene.SceneManager;
@@ -19,23 +20,28 @@ import java.util.ResourceBundle;
 
 public class RepairPartsAllocationController implements Initializable {
 
-    RepairPartsAllocationService service=new RepairPartsAllocationServiceImpl();
+    RepairPartsAllocationService service = new RepairPartsAllocationServiceImpl();
+
     public ComboBox cmbRepairId;
     public TextField txtCustomer;
     public TextField txtDevice;
     public TextField txtRepairStatus;
+
     public ComboBox cmbPartId;
     public TextField txtPartName;
     public TextField txtAvailableQuantity;
     public TextField txtUnitPrice;
     public TextField txtAllocateQuantity;
+
     public TableView<AllocatedPartsDTO> tblAllocatedParts;
-    public TableColumn<AllocatedPartsDTO,String> colPartId;
-    public TableColumn<AllocatedPartsDTO,String> colPartName;
-    public TableColumn<AllocatedPartsDTO,Integer> colQuantity;
-    public TableColumn<AllocatedPartsDTO,Double> colUnitPrice;
-    public TableColumn<AllocatedPartsDTO,Double> colTotal;
+    public TableColumn<AllocatedPartsDTO, String> colPartId;
+    public TableColumn<AllocatedPartsDTO, String> colPartName;
+    public TableColumn<AllocatedPartsDTO, Integer> colQuantity;
+    public TableColumn<AllocatedPartsDTO, Double> colUnitPrice;
+    public TableColumn<AllocatedPartsDTO, Double> colTotal;
+
     public Label lblTotalAmount;
+
 
     public void goDashboard(ActionEvent actionEvent) {
         SceneManager.switchPage("/view/MainDashboard.fxml");
@@ -74,167 +80,371 @@ public class RepairPartsAllocationController implements Initializable {
     }
 
 
-    public void loadRepair(ActionEvent actionEvent) {
-        String RepairId= cmbRepairId.getValue().toString();
 
-        if (RepairId.isEmpty()){
+    public void loadRepair(ActionEvent actionEvent) {
+
+        if (cmbRepairId.getValue() == null) {
             showAlert(Alert.AlertType.WARNING,
-                    "Please enter Repair ID!");
+                    "Please select Repair ID!");
             return;
         }
-        RepairDTO repairDTO=service.searchRepairDetails(RepairId);
 
-        if (repairDTO != null){
+        String repairId = String.valueOf(cmbRepairId.getValue());
+
+        RepairDTO repairDTO = service.searchRepairDetails(repairId);
+
+        if (repairDTO != null) {
+
             txtCustomer.setText(repairDTO.getCustomerName());
             txtDevice.setText(repairDTO.getDeviceType());
             txtRepairStatus.setText(repairDTO.getStatus());
 
-        }else {
-            showAlert(Alert.AlertType.WARNING,
-                    "Customer not found!");
+        } else {
 
+            showAlert(Alert.AlertType.WARNING,
+                    "Repair details not found!");
         }
     }
 
-    private void showAlert(Alert.AlertType alertType, String s) {
-        Alert alert = new Alert(alertType);
-        alert.setHeaderText(null);
-        alert.setContentText(s);
-        alert.showAndWait();
+
+
+    public void loadSparePartsDetails(ActionEvent actionEvent) {
+
+        if (cmbPartId.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Please select Spare Part ID!");
+            return;
+        }
+
+        String partId = String.valueOf(cmbPartId.getValue());
+
+        SparePartsDTO sparePartsDTO = service.searchPartsDetails(partId);
+
+        if (sparePartsDTO != null) {
+
+            txtPartName.setText(sparePartsDTO.getPartName());
+
+            txtAvailableQuantity.setText(
+                    String.valueOf(sparePartsDTO.getStockQuantity())
+            );
+
+            txtUnitPrice.setText(
+                    String.valueOf(sparePartsDTO.getUnitPrice())
+            );
+
+        } else {
+
+            showAlert(Alert.AlertType.WARNING,
+                    "Spare Part not found!");
+        }
     }
+
+
 
     public void addPart(ActionEvent actionEvent) {
 
-        AllocatedPartsDTO allocatedPartsDTO = new AllocatedPartsDTO();
+        if (cmbRepairId.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Please select Repair ID!");
+            return;
+        }
 
-        allocatedPartsDTO.setRepairId(String.valueOf(cmbRepairId.getValue()));
-        allocatedPartsDTO.setPartId(String.valueOf(cmbPartId.getValue()));
-        allocatedPartsDTO.setPartName(txtPartName.getText().trim());
+        if (cmbPartId.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Please select Spare Part ID!");
+            return;
+        }
 
-        int quantity = Integer.parseInt(txtAllocateQuantity.getText());
-        double unitPrice = Double.parseDouble(txtUnitPrice.getText());
+        if (txtPartName.getText().trim().isEmpty()
+                || txtAvailableQuantity.getText().trim().isEmpty()
+                || txtUnitPrice.getText().trim().isEmpty()
+                || txtAllocateQuantity.getText().trim().isEmpty()) {
 
-        double total = quantity * unitPrice;
+            showAlert(Alert.AlertType.WARNING,
+                    "Please fill all Spare Part details!");
+            return;
+        }
 
-        allocatedPartsDTO.setQuantity(quantity);
-        allocatedPartsDTO.setUnitPrice(unitPrice);
-        allocatedPartsDTO.setTotal(total);
+        try {
 
-        boolean isAdded = service.addAllocatedParts(allocatedPartsDTO);
+            int availableQuantity = Integer.parseInt(
+                    txtAvailableQuantity.getText().trim()
+            );
 
-        if (isAdded) {
+            int quantity = Integer.parseInt(
+                    txtAllocateQuantity.getText().trim()
+            );
 
-            new Alert(Alert.AlertType.INFORMATION,
-                    "Spare Part Added Successfully!").show();
+            double unitPrice = Double.parseDouble(
+                    txtUnitPrice.getText().trim()
+            );
 
-            tblAllocatedParts.getItems().addAll(allocatedPartsDTO);
+            if (quantity <= 0) {
+                showAlert(Alert.AlertType.WARNING,
+                        "Allocate Quantity must be greater than zero!");
+                return;
+            }
 
-            cmbPartId.setValue(null);
-            txtPartName.clear();
-            txtAvailableQuantity.clear();
-            txtUnitPrice.clear();
-            txtAllocateQuantity.clear();
+            if (quantity > availableQuantity) {
+                showAlert(Alert.AlertType.WARNING,
+                        "Insufficient Spare Part Quantity!");
+                return;
+            }
 
-        } else {
-            new Alert(Alert.AlertType.ERROR,
-                    "Failed to add Spare Part").show();
+            if (unitPrice < 0) {
+                showAlert(Alert.AlertType.WARNING,
+                        "Unit Price cannot be negative!");
+                return;
+            }
+
+            AllocatedPartsDTO allocatedPartsDTO =
+                    new AllocatedPartsDTO();
+
+            allocatedPartsDTO.setRepairId(
+                    String.valueOf(cmbRepairId.getValue())
+            );
+
+            allocatedPartsDTO.setPartId(
+                    String.valueOf(cmbPartId.getValue())
+            );
+
+            allocatedPartsDTO.setPartName(
+                    txtPartName.getText().trim()
+            );
+
+            double total = quantity * unitPrice;
+
+            allocatedPartsDTO.setQuantity(quantity);
+            allocatedPartsDTO.setUnitPrice(unitPrice);
+            allocatedPartsDTO.setTotal(total);
+
+            boolean isAdded = service.addAllocatedParts(allocatedPartsDTO);
+
+            if (isAdded) {
+
+                tblAllocatedParts.getItems().add(allocatedPartsDTO);
+
+                calculateTotal();
+
+                showAlert(Alert.AlertType.INFORMATION,
+                        "Spare Part Added Successfully!");
+
+                cmbPartId.setValue(null);
+                txtPartName.clear();
+                txtAvailableQuantity.clear();
+                txtUnitPrice.clear();
+                txtAllocateQuantity.clear();
+
+            } else {
+
+                showAlert(Alert.AlertType.ERROR,
+                        "Failed to add Spare Part!");
+            }
+
+        } catch (NumberFormatException e) {
+
+            showAlert(Alert.AlertType.WARNING,
+                    "Please enter valid Quantity and Unit Price!");
         }
     }
 
+
     public void removePart(ActionEvent actionEvent) {
+
+        AllocatedPartsDTO selectedPart =
+                tblAllocatedParts.getSelectionModel().getSelectedItem();
+
+        if (selectedPart == null) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Please select a Spare Part to remove!");
+            return;
+        }
+
+        tblAllocatedParts.getItems().remove(selectedPart);
+
+        calculateTotal();
+
+        showAlert(Alert.AlertType.INFORMATION,
+                "Spare Part removed from the table!");
     }
 
+
     public void clearFields(ActionEvent actionEvent) {
-    tblAllocatedParts.getItems().clear();
-        lblTotalAmount.setText("LKR " + 0.00);
+
+        cmbRepairId.setValue(null);
+        cmbPartId.setValue(null);
+
+        txtCustomer.clear();
+        txtDevice.clear();
+        txtRepairStatus.clear();
+
+        txtPartName.clear();
+        txtAvailableQuantity.clear();
+        txtUnitPrice.clear();
+        txtAllocateQuantity.clear();
+
+        tblAllocatedParts.getItems().clear();
+
+        lblTotalAmount.setText("LKR 0.00");
     }
+
+
+
+    private void calculateTotal() {
+
+        double grandTotal = 0;
+
+        for (AllocatedPartsDTO allocatedPartsDTO :
+                tblAllocatedParts.getItems()) {
+
+            grandTotal += allocatedPartsDTO.getTotal();
+        }
+
+        lblTotalAmount.setText(
+                String.format("LKR %.2f", grandTotal)
+        );
+    }
+
 
     public void allocateParts(ActionEvent actionEvent) {
 
-        if (tblAllocatedParts.getItems().isEmpty()){
-            showAlert(Alert.AlertType.WARNING, "No Spare Parts Added!");
+        if (cmbRepairId.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Please select Repair ID!");
             return;
+        }
 
+        if (tblAllocatedParts.getItems().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING,
+                    "No Spare Parts Added!");
+            return;
         }
-        String repairId= String.valueOf(cmbRepairId.getValue());
-        double grandTotal=0;
-        for (AllocatedPartsDTO allocatedPartsDTO:tblAllocatedParts.getItems()){
-            grandTotal+=allocatedPartsDTO.getTotal();
+
+        String repairId = String.valueOf(cmbRepairId.getValue());
+
+        double grandTotal = 0;
+
+        for (AllocatedPartsDTO allocatedPartsDTO :
+                tblAllocatedParts.getItems()) {
+
+            grandTotal += allocatedPartsDTO.getTotal();
         }
-        for (AllocatedPartsDTO allocatedPartsDTO:tblAllocatedParts.getItems()){
-            boolean result=service.reducestock(
+
+
+        for (AllocatedPartsDTO allocatedPartsDTO :
+                tblAllocatedParts.getItems()) {
+
+            boolean result = service.reducestock(
                     allocatedPartsDTO.getPartId(),
                     allocatedPartsDTO.getQuantity()
             );
-            if (!result){
+
+            if (!result) {
+
                 showAlert(Alert.AlertType.ERROR,
-                        "Stock reduction failed for Part ID: " + allocatedPartsDTO.getPartId());
+                        "Stock reduction failed for Part ID: "
+                                + allocatedPartsDTO.getPartId());
+
                 return;
             }
-            RepairAllocationDTO allocationDTO=new RepairAllocationDTO();
-            allocationDTO.setRepairId(repairId);
-            allocationDTO.setGrandTotal(grandTotal);
-            allocationDTO.setAllocatedDate(LocalDate.now());
-            boolean saved=service.saveAllocation(allocationDTO);
-
-            if (saved){
-                Double Total=service.getGrandTotal(repairId);
-
-                lblTotalAmount.setText(String.format("LKR. %.2f",grandTotal));
-
-            }else {
-                showAlert(Alert.AlertType.ERROR,
-                        "Grand Total Save Failed!");
-            }
-
         }
 
+
+
+        RepairAllocationDTO allocationDTO =
+                new RepairAllocationDTO();
+
+        allocationDTO.setRepairId(repairId);
+        allocationDTO.setGrandTotal(grandTotal);
+        allocationDTO.setAllocatedDate(LocalDate.now());
+
+        boolean saved = service.saveAllocation(allocationDTO);
+
+        if (saved) {
+
+            lblTotalAmount.setText(
+                    String.format("LKR %.2f", grandTotal)
+            );
+
+            showAlert(Alert.AlertType.INFORMATION,
+                    "Spare Parts Allocated Successfully!");
+
+        } else {
+
+            showAlert(Alert.AlertType.ERROR,
+                    "Grand Total Save Failed!");
+        }
     }
 
-    public void logout(ActionEvent actionEvent) {
+
+
+    private void showAlert(Alert.AlertType alertType, String message) {
+
+        Alert alert = new Alert(alertType);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
+
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
-        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
-        colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
-        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
-        colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+
+        colPartId.setCellValueFactory(
+                new PropertyValueFactory<>("partId")
+        );
+
+        colPartName.setCellValueFactory(
+                new PropertyValueFactory<>("partName")
+        );
+
+        colQuantity.setCellValueFactory(
+                new PropertyValueFactory<>("quantity")
+        );
+
+        colUnitPrice.setCellValueFactory(
+                new PropertyValueFactory<>("unitPrice")
+        );
+
+        colTotal.setCellValueFactory(
+                new PropertyValueFactory<>("total")
+        );
+
         getRepairId();
         getSparePartsId();
 
-   }
+        lblTotalAmount.setText("LKR 0.00");
+    }
 
-    public  void getRepairId(){
+
+    public void getRepairId() {
+
         cmbRepairId.getItems().clear();
-        List<String> getRepair=service.getRepairId();
-        cmbRepairId.getItems().addAll(getRepair);
-    }
 
-    public void loadSparePartsDetails(ActionEvent actionEvent) {
-        String partid= String.valueOf(cmbPartId.getValue());
-        SparePartsDTO sparePartsDTO=service.searchPartsDetails(partid);
-        if (sparePartsDTO != null){
-           txtPartName.setText(sparePartsDTO.getPartName());
-           txtAvailableQuantity.setText(String.valueOf(sparePartsDTO.getStockQuantity()));
-           txtUnitPrice.setText(String.valueOf(sparePartsDTO.getUnitPrice()));
+        List<String> getRepair = service.getRepairId();
 
-        }else {
-            showAlert(Alert.AlertType.WARNING,
-                    "Spare Part not found!");
-
+        if (getRepair != null) {
+            cmbRepairId.getItems().addAll(getRepair);
         }
-
     }
-    public void getSparePartsId(){
+
+
+
+    public void getSparePartsId() {
+
         cmbPartId.getItems().clear();
-        List<String> getPart=service.getSparePartId();
-        cmbPartId.getItems().addAll(getPart);
 
+        List<String> getPart = service.getSparePartId();
+
+        if (getPart != null) {
+            cmbPartId.getItems().addAll(getPart);
+        }
     }
-    private  void loadAllocatedPartsDetails(){
-        List<AllocatedPartsDTO> allocatedPartsList=service.getAllocatedPartsDetails();
-        tblAllocatedParts.getItems().addAll(allocatedPartsList);
+
+
+
+    public void logout(ActionEvent actionEvent) {
+
     }
 }
