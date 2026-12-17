@@ -1,0 +1,79 @@
+package entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "payment")
+public class PaymentEntity {
+    @Id
+    private String invoiceId;
+    private LocalDate invoiceDate;
+    private Double fullPayment;
+    private Double amountPaid;
+    private Double changeAmount;
+    private  String paymentMethod;
+
+    public PaymentEntity() {
+    }
+
+    public PaymentEntity(String invoiceId, LocalDate invoiceDate, Double fullPayment, Double amountPaid, Double changeAmount, String paymentMethod) {
+        this.invoiceId = invoiceId;
+        this.invoiceDate = invoiceDate;
+        this.fullPayment = fullPayment;
+        this.amountPaid = amountPaid;
+        this.changeAmount=changeAmount;
+        this.paymentMethod = paymentMethod;
+    }
+
+    public String getInvoiceId() {
+        return invoiceId;
+    }
+
+    public void setInvoiceId(String invoiceId) {
+        this.invoiceId = invoiceId;
+    }
+
+    public LocalDate getInvoiceDate() {
+        return invoiceDate;
+    }
+
+    public void setInvoiceDate(LocalDate invoiceDate) {
+        this.invoiceDate = invoiceDate;
+    }
+
+    public Double getFullPayment() {
+        return fullPayment;
+    }
+
+    public void setFullPayment(Double fullPayment) {
+        this.fullPayment = fullPayment;
+    }
+
+    public Double getAmountPaid() {
+        return amountPaid;
+    }
+
+    public void setAmountPaid(Double amountPaid) {
+        this.amountPaid = amountPaid;
+    }
+
+    public Double getChange() {
+        return changeAmount;
+    }
+
+    public void setChange(Double change) {
+        this.changeAmount=changeAmount;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+}

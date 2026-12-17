@@ -3,6 +3,7 @@ package Service.Impl;
 import Repository.PaymentRepository;
 import Service.PaymentService;
 import dto.AllocatedPartsDTO;
+import dto.PaymentDTO;
 import entity.AllocatedPartsEntity;
 
 import java.util.ArrayList;
@@ -33,5 +34,10 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     public Double getServiceCharge(String repairId) {
         return repository.getServiceCharge(repairId);
+    }
+
+    @Override
+    public boolean saveInvoice(PaymentDTO paymentDTO) {
+        return repository.saveinvoice(paymentDTO);
     }
 }

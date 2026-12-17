@@ -6,6 +6,7 @@ import Service.Impl.RepairPartsAllocationServiceImpl;
 import Service.PaymentService;
 import Service.RepairPartsAllocationService;
 import dto.AllocatedPartsDTO;
+import dto.PaymentDTO;
 import dto.RepairAllocationDTO;
 import dto.RepairDTO;
 import javafx.collections.FXCollections;
@@ -161,7 +162,7 @@ public class PaymentController implements Initializable {
                     "Your Payment Successfully\n" +
                             "Invoice ID: " + txtInvoiceId.getText() +
                             "\nGrand Total: LKR " + String.format("%.2f", fullPayement)+
-                            "\nAmountPaid:  LKR" + String.format("%.2f"+amountPaid)+
+                            "\nAmountPaid:  LKR" + String.format("%.2f",amountPaid)+
                             "\nPayment Method: " + cmbPaymentMethod.getValue()+
                             "\nChange: LKR" +String.format("%.2f",change)
             );
@@ -224,6 +225,69 @@ public class PaymentController implements Initializable {
     }
 
     public void saveInvoice(ActionEvent actionEvent) {
+
+        try {
+            if (cmbRepairId.getValue() == null) {
+                new Alert(Alert.AlertType.ERROR,
+                        "Please select Repair ID!").show();
+                return;
+            }
+
+            if (fullPayement <= 0) {
+                new Alert(Alert.AlertType.ERROR,
+                        "Please calculate Grand Total first!").show();
+                return;
+            }
+
+            if (txtAmountPaid.getText().trim().isEmpty()) {
+                new Alert(Alert.AlertType.ERROR,
+                        "Please enter Amount Paid!").show();
+                return;
+            }
+
+            if (cmbPaymentMethod.getValue() == null) {
+                new Alert(Alert.AlertType.ERROR,
+                        "Please select Payment Method!").show();
+                return;
+            }
+
+            double amountPaid = Double.parseDouble(txtAmountPaid.getText());
+            double change = Double.parseDouble(txtChange.getText());
+
+            if (amountPaid < fullPayement) {
+                new Alert(Alert.AlertType.ERROR,
+                        "Full payment is required!").show();
+                return;
+            }
+
+            PaymentDTO paymentDTO = new PaymentDTO();
+
+            paymentDTO.setInvoiceId(txtInvoiceId.getText().trim());
+            paymentDTO.setInvoiceDate(LocalDate.parse(lblInvoiceDate.getText()));
+            paymentDTO.setFullPayment(fullPayement);
+            paymentDTO.setAmountPaid(amountPaid);
+            paymentDTO.setChange(change);
+            paymentDTO.setPaymentMethod(cmbPaymentMethod.getValue().toString());
+
+            Boolean isAdded = paymentService.saveInvoice(paymentDTO);
+
+            if (isAdded) {
+                new Alert(Alert.AlertType.INFORMATION,
+                        "Invoice Details Saved Successfully!").show();
+
+                generateInvoiceId();
+
+            } else {
+                new Alert(Alert.AlertType.ERROR,
+                        "Failed to save Invoice Details!").show();
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+            new Alert(Alert.AlertType.ERROR,
+                    "Error saving Invoice: " + e.getMessage()).show();
+        }
     }
 
     public void printInvoice(ActionEvent actionEvent) {
@@ -263,6 +327,7 @@ public class PaymentController implements Initializable {
                 if (succsess){
                     printerJob.endJob();
                     new Alert(Alert.AlertType.INFORMATION,"Invoice printed successfully!");
+                    stage.close();
                 }else {
                     printerJob.cancelJob();
                     new Alert(Alert.AlertType.ERROR,"Invoice printing failed!");
@@ -271,7 +336,6 @@ public class PaymentController implements Initializable {
             }
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
             new Alert(Alert.AlertType.ERROR,"Unable to load Invoice FXML!");
         }
 
@@ -280,12 +344,22 @@ public class PaymentController implements Initializable {
     }
 
     public void exportPDF(ActionEvent actionEvent) {
-        new Alert(Alert.AlertType.INFORMATION,"PDF export requires a PDF library and invoice document generation.");
+        new Alert(
+                Alert.AlertType.INFORMATION,
+                "PDF export requires a PDF library and invoice document generation."
+        ).show();
     }
 
+    private void generateInvoiceId() {
+        String invoiceId = "INV-" +
+                java.util.UUID.randomUUID().toString()
+                        .substring(0, 8).toUpperCase();
+
+        txtInvoiceId.setText(invoiceId);
+    }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        txtInvoiceId.setText("inv"+System.currentTimeMillis());
+        generateInvoiceId();
         lblInvoiceDate.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
         cmbPaymentMethod.getItems().addAll("cash","card");
         colPartId.setCellValueFactory(
