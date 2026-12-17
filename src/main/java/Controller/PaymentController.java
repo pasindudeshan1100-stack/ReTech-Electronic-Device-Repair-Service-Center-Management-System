@@ -280,7 +280,7 @@ public class PaymentController implements Initializable {
     }
 
     public void exportPDF(ActionEvent actionEvent) {
-
+        new Alert(Alert.AlertType.INFORMATION,"PDF export requires a PDF library and invoice document generation.");
     }
 
     @Override
