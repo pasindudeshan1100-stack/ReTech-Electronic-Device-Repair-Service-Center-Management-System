@@ -11,11 +11,17 @@ import dto.RepairDTO;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.input.KeyEvent;
+import javafx.print.PrinterJob;
+import javafx.stage.Stage;
 
+
+import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -49,6 +55,7 @@ public class PaymentController implements Initializable {
 
     private double partsTotal=0;
     private double fullPayement=0;
+
 
     public void dashboardOnAction(ActionEvent actionEvent) {
         SceneManager.switchPage("/view/MainDashboard.fxml");
@@ -154,8 +161,9 @@ public class PaymentController implements Initializable {
                     "Your Payment Successfully\n" +
                             "Invoice ID: " + txtInvoiceId.getText() +
                             "\nGrand Total: LKR " + String.format("%.2f", fullPayement)+
-                            "\nChange: LKR" +String.format("%.2f",change) +
-                            "\nPayment Method: " + cmbPaymentMethod.getValue()
+                            "\nAmountPaid:  LKR" + String.format("%.2f"+amountPaid)+
+                            "\nPayment Method: " + cmbPaymentMethod.getValue()+
+                            "\nChange: LKR" +String.format("%.2f",change)
             );
         } catch (Exception e) {
             new Alert(Alert.AlertType.ERROR,"Please enter a valid Amount Paid!");
@@ -219,9 +227,60 @@ public class PaymentController implements Initializable {
     }
 
     public void printInvoice(ActionEvent actionEvent) {
+        FXMLLoader loader=new FXMLLoader(getClass().getResource("/view/PrintInvoice.fxml"));
+        try {
+            Parent root=loader.load();
+            InvoiceReciptController reciptController=loader.getController();
+            reciptController.invoiceData(
+                    txtInvoiceId.getText(),
+                    cmbRepairId.getValue(),
+                    lblInvoiceDate.getText(),
+                    txtCustomer.getText(),
+                    txtDevice.getText(),
+                    tblInvoiceParts.getItems(),
+                    partsTotal,
+                    txtServiceCharge.getText().trim(),
+                    fullPayement,
+                    txtAmountPaid.getText().trim(),
+                    cmbPaymentMethod.getValue(),
+                    txtChange.getText().trim()
+            );
+            Stage stage=new Stage();
+            stage.setTitle("ReTECH - Payment Receipt");
+            stage.setScene(new Scene(root));
+            stage.setResizable(false);
+            stage.initOwner(tblInvoiceParts.getScene().getWindow());
+            stage.show();
+            root.layout();;
+            root.applyCss();
+            PrinterJob printerJob=PrinterJob.createPrinterJob();
+            if(printerJob == null){
+                new Alert(Alert.AlertType.ERROR, "No printer available!");
+
+            }
+            if (printerJob.showPrintDialog(stage)){
+                boolean succsess=printerJob.printPage(root);
+                if (succsess){
+                    printerJob.endJob();
+                    new Alert(Alert.AlertType.INFORMATION,"Invoice printed successfully!");
+                }else {
+                    printerJob.cancelJob();
+                    new Alert(Alert.AlertType.ERROR,"Invoice printing failed!");
+                }
+
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+            new Alert(Alert.AlertType.ERROR,"Unable to load Invoice FXML!");
+        }
+
+
+
     }
 
     public void exportPDF(ActionEvent actionEvent) {
+
     }
 
     @Override
