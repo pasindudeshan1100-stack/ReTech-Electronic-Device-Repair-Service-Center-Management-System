@@ -48,7 +48,7 @@ public class PaymentController implements Initializable {
     public Label txtGrandTotal;
 
     private double partsTotal=0;
-    private double grandTotal=0;
+    private double fullPayement=0;
 
     public void dashboardOnAction(ActionEvent actionEvent) {
         SceneManager.switchPage("/view/MainDashboard.fxml");
@@ -135,8 +135,14 @@ public class PaymentController implements Initializable {
         }
         double serviceCharge = Double.parseDouble(serviceChargeText);
         if (serviceCharge <0){
-
+            new Alert(Alert.AlertType.ERROR,"Service Charge cannot be negative!");
+            return;
         }
+        fullPayement=partsTotal+serviceCharge;
+        txtGrandTotal.setText(String.format("LKR %.2f",fullPayement));
+        lblPaymentMessage.setText("Grand Total calculated successfully.");
+
+
 
     }
 
