@@ -64,4 +64,8 @@ public class RepairRegistrationServiceImpl implements RepairRegistrationService 
         });
         return repairList;
     }
+    @Override
+    public boolean deleteRepair(String repairId) {
+        return repository.deleteRepair(repairId);
+    }
 }

@@ -120,6 +120,7 @@ public class RepairManagementController implements Initializable {
                     "Update Failed",
                     "Unable to update repair status.");
         }
+        loadRepairDetails();
     }
 
     public void logout(ActionEvent actionEvent) {
@@ -214,7 +215,46 @@ public class RepairManagementController implements Initializable {
         cmbRepairStatus.setValue(repairDTO.getStatus());
    }
    private  void deleteRepair(RepairDTO repairDTO){
+       Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
 
+       confirmation.setTitle("Delete Repair");
+
+       confirmation.setHeaderText("Delete Repair " + repairDTO.getRepairId());
+
+       confirmation.setContentText(
+               "Are you sure you want to delete this repair?"
+       );
+
+       confirmation.showAndWait().ifPresent(response -> {
+
+           if (response == ButtonType.OK) {
+
+               boolean isDeleted =
+                       service.deleteRepair(repairDTO.getRepairId());
+
+               if (isDeleted) {
+
+                   showAlert(
+                           Alert.AlertType.INFORMATION,
+                           "Success",
+                           "Repair deleted successfully."
+                   );
+
+                   loadRepairDetails();
+
+                   clearDetails(null);
+
+               } else {
+
+                   showAlert(
+                           Alert.AlertType.ERROR,
+                           "Delete Failed",
+                           "Unable to delete repair."
+                   );
+               }
+           }
+       });
+       loadRepairDetails();
    }
     private void loadRepairDetails(){
         List<RepairDTO> repairList=service.getAllRepairDetails();
