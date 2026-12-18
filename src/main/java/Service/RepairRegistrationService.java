@@ -12,4 +12,5 @@ public interface RepairRegistrationService {
     List<String> getTechnicianNames();
     boolean addRepair(RepairDTO repairDTO);
     List<RepairDTO> getAllRepairDetails();
+    boolean updateRepair(RepairDTO repairDTO);
 }

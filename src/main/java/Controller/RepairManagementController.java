@@ -86,6 +86,40 @@ public class RepairManagementController implements Initializable {
     }
 
     public void updateRepair(ActionEvent actionEvent) {
+        if (txtRepairId.getText().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Validation Error",
+                    "Please select a repair.");
+            return;
+        }
+
+        if (cmbRepairStatus.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Validation Error",
+                    "Please select a status.");
+            return;
+        }
+
+        RepairDTO repairDTO = new RepairDTO();
+
+        repairDTO.setRepairId(txtRepairId.getText());
+        repairDTO.setStatus(cmbRepairStatus.getValue());
+
+        boolean isUpdated = service.updateRepair(repairDTO);
+
+        if (isUpdated) {
+            showAlert(Alert.AlertType.INFORMATION,
+                    "Success",
+                    "Repair status updated successfully.");
+
+            loadRepairDetails();
+            clearDetails(null);
+
+        } else {
+            showAlert(Alert.AlertType.ERROR,
+                    "Update Failed",
+                    "Unable to update repair status.");
+        }
     }
 
     public void logout(ActionEvent actionEvent) {
@@ -186,7 +220,21 @@ public class RepairManagementController implements Initializable {
         List<RepairDTO> repairList=service.getAllRepairDetails();
         tblRepairs.getItems().addAll(repairList);
     }
+    private void showAlert(
+            Alert.AlertType type,
+            String title,
+            String message) {
 
+        Alert alert = new Alert(type);
+
+        alert.setTitle(title);
+
+        alert.setHeaderText(null);
+
+        alert.setContentText(message);
+
+        alert.showAndWait();
+    }
 
 
 
