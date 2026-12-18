@@ -156,7 +156,7 @@
 
                                 <Label text="Device Type" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                                <ComboBox fx:id="cmbDeviceType" maxWidth="Infinity" promptText="Select device type" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbDeviceType" maxWidth="Infinity" editable="true" promptText="Select Or Type device type" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                                 <Label text="Brand" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
@@ -172,7 +172,11 @@
 
                                 <Label text="Initial Status" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                                <Label styleClass="status-received" text="●  Received" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                <Label fx:id="lblStatus"
+                                       text="●  Received"
+                                       styleClass="status-received"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="5"/>
                         <rowConstraints>
                            <RowConstraints />
                            <RowConstraints />
@@ -211,7 +215,7 @@
 
                                 <Label text="Assigned Technician" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                                <ComboBox fx:id="cmbTechnician" maxWidth="Infinity" promptText="Select technician" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbTechnician" editable="true" maxWidth="Infinity" promptText="Select or Type Technician" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
                                 <Label text="Estimated Completion Date" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
