@@ -130,6 +130,7 @@
                                     <TableColumn fx:id="colReceivedDate" prefWidth="130.0" text="Received Date" />
                                     <TableColumn fx:id="colEstimatedDate" prefWidth="130.0" text="Estimated Date" />
                                     <TableColumn fx:id="colStatus" prefWidth="145" text="Status" />
+                                    <TableColumn fx:id="colAction" prefWidth="145" text="Action" />
                                 </columns>
                             </TableView>
                         </VBox>

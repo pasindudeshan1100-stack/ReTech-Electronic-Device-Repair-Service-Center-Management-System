@@ -142,7 +142,7 @@
 
                                 <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                     <Label styleClass="field-label" text="Category" />
-                                    <ComboBox fx:id="cmbCategory" maxWidth="Infinity" promptText="Select category" styleClass="filter-combo" />
+                                    <ComboBox fx:id="cmbCategory" maxWidth="Infinity" editable="true"  promptText="Select or Type category" styleClass="filter-combo" />
                                 </VBox>
 
                                 <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">

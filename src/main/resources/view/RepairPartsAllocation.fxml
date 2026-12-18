@@ -146,7 +146,7 @@
 
                                 <Label styleClass="field-label" text="Part ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                                <ComboBox fx:id="cmbPartId" maxWidth="Infinity" prefWidth="300" promptText="Select Part ID" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbPartId" maxWidth="Infinity" prefWidth="300" promptText="Select Part ID" GridPane.columnIndex="0" GridPane.rowIndex="1" onAction="#loadSparePartsDetails" />
 
                                 <Label styleClass="field-label" text="Part Name" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
