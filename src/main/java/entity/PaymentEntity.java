@@ -63,14 +63,6 @@ public class PaymentEntity {
         this.amountPaid = amountPaid;
     }
 
-    public Double getChange() {
-        return changeAmount;
-    }
-
-    public void setChange(Double change) {
-        this.changeAmount=change;
-    }
-
     public String getPaymentMethod() {
         return paymentMethod;
     }
