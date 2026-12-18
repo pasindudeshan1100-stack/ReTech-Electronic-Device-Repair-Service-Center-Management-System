@@ -394,6 +394,7 @@ public class PaymentController implements Initializable {
             paymentDTO.setFullPayment(fullPayement);
             paymentDTO.setAmountPaid(amountPaid);
             paymentDTO.setChange(change);
+            paymentDTO.setRepairId(String.valueOf(cmbRepairId.getValue()));
 
             paymentDTO.setPaymentMethod(
                     cmbPaymentMethod.getValue().toString()

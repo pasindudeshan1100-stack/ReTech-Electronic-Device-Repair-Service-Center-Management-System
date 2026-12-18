@@ -43,8 +43,9 @@ public class PaymentRepository {
         paymentEntity.setInvoiceDate(paymentDTO.getInvoiceDate());
         paymentEntity.setPaymentMethod(paymentDTO.getPaymentMethod());
         paymentEntity.setFullPayment(paymentDTO.getFullPayment());
-        paymentEntity.setChange(paymentDTO.getChange());
+        paymentEntity.setChangeAmount(paymentDTO.getChange());
         paymentEntity.setAmountPaid(paymentDTO.getAmountPaid());
+        paymentEntity.setRepairId(paymentDTO.getRepairId());
         session.persist(paymentEntity);
         transaction.commit();
         return true;

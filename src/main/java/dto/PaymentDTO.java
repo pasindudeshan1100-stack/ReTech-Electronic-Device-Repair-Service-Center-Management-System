@@ -1,20 +1,28 @@
+
 package dto;
 
 import java.time.LocalDate;
 
 public class PaymentDTO {
+
     private String invoiceId;
+    private String repairId;
     private LocalDate invoiceDate;
     private Double fullPayment;
     private Double amountPaid;
     private Double change;
-    private  String paymentMethod;
+    private String paymentMethod;
 
     public PaymentDTO() {
     }
 
-    public PaymentDTO(String invoiceId, LocalDate invoiceDate, Double fullPayment, Double amountPaid, Double change, String paymentMethod) {
+    public PaymentDTO(String invoiceId, String repairId,
+                      LocalDate invoiceDate, Double fullPayment,
+                      Double amountPaid, Double change,
+                      String paymentMethod) {
+
         this.invoiceId = invoiceId;
+        this.repairId = repairId;
         this.invoiceDate = invoiceDate;
         this.fullPayment = fullPayment;
         this.amountPaid = amountPaid;
@@ -28,6 +36,14 @@ public class PaymentDTO {
 
     public void setInvoiceId(String invoiceId) {
         this.invoiceId = invoiceId;
+    }
+
+    public String getRepairId() {
+        return repairId;
+    }
+
+    public void setRepairId(String repairId) {
+        this.repairId = repairId;
     }
 
     public LocalDate getInvoiceDate() {

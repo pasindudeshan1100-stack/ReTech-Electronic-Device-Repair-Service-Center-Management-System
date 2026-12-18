@@ -7,6 +7,7 @@ import entity.RepairEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class RepairRegistrationRepository {
@@ -54,6 +55,7 @@ public class RepairRegistrationRepository {
         repairEntity.setStatus(repairDTO.getStatus());
         repairEntity.setReportedFault(repairDTO.getReportedFault());
         repairEntity.setSeviceCharge(repairDTO.getSeviceCharge());
+        repairEntity.setCompletedDate(LocalDate.now());
         session.persist(repairEntity);
         transaction.commit();
         return  true;
