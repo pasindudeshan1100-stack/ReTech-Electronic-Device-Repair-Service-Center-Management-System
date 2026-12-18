@@ -64,4 +64,73 @@ public class RepairRegistrationRepository {
         Session session=HibernateUtil.getSessionFactory().openSession();
         return session.createQuery("FROM RepairEntity", RepairEntity.class).getResultList();
     }
+    public boolean updateRepair(RepairDTO repairDTO) {
+
+        Transaction transaction = null;
+
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+
+            transaction = session.beginTransaction();
+
+            RepairEntity repairEntity = session.find(
+                    RepairEntity.class,
+                    repairDTO.getRepairId()
+            );
+
+            if (repairEntity == null) {
+                transaction.rollback();
+                return false;
+            }
+
+            repairEntity.setStatus(repairDTO.getStatus());
+
+            session.merge(repairEntity);
+
+            transaction.commit();
+
+            return true;
+
+        } catch (Exception e) {
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            e.printStackTrace();
+            return false;
+        }
+    }
+    public boolean deleteRepair(String repairId) {
+
+        Transaction transaction = null;
+
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+
+            transaction = session.beginTransaction();
+
+            RepairEntity repairEntity = session.find(
+                    RepairEntity.class,
+                    repairId
+            );
+
+            if (repairEntity == null) {
+                return false;
+            }
+
+            session.remove(repairEntity);
+
+            transaction.commit();
+
+            return true;
+
+        } catch (Exception e) {
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

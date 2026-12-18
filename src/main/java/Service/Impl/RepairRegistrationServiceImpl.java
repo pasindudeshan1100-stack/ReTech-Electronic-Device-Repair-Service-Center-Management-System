@@ -16,6 +16,10 @@ public class RepairRegistrationServiceImpl implements RepairRegistrationService 
       int lastNumber= repository.getLastNumber();
       return String.format("R%03d",lastNumber+1);
     }
+    @Override
+    public boolean updateRepair(RepairDTO repairDTO) {
+        return repository.updateRepair(repairDTO);
+    }
 
     @Override
     public List<String> getAllDeviceTypes() {
@@ -59,5 +63,9 @@ public class RepairRegistrationServiceImpl implements RepairRegistrationService 
             repairList.add(repairDTO);
         });
         return repairList;
+    }
+    @Override
+    public boolean deleteRepair(String repairId) {
+        return repository.deleteRepair(repairId);
     }
 }

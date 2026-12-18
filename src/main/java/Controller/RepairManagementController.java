@@ -86,6 +86,41 @@ public class RepairManagementController implements Initializable {
     }
 
     public void updateRepair(ActionEvent actionEvent) {
+        if (txtRepairId.getText().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Validation Error",
+                    "Please select a repair.");
+            return;
+        }
+
+        if (cmbRepairStatus.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING,
+                    "Validation Error",
+                    "Please select a status.");
+            return;
+        }
+
+        RepairDTO repairDTO = new RepairDTO();
+
+        repairDTO.setRepairId(txtRepairId.getText());
+        repairDTO.setStatus(cmbRepairStatus.getValue());
+
+        boolean isUpdated = service.updateRepair(repairDTO);
+
+        if (isUpdated) {
+            showAlert(Alert.AlertType.INFORMATION,
+                    "Success",
+                    "Repair status updated successfully.");
+
+            loadRepairDetails();
+            clearDetails(null);
+
+        } else {
+            showAlert(Alert.AlertType.ERROR,
+                    "Update Failed",
+                    "Unable to update repair status.");
+        }
+        loadRepairDetails();
     }
 
     public void logout(ActionEvent actionEvent) {
@@ -180,13 +215,66 @@ public class RepairManagementController implements Initializable {
         cmbRepairStatus.setValue(repairDTO.getStatus());
    }
    private  void deleteRepair(RepairDTO repairDTO){
+       Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
 
+       confirmation.setTitle("Delete Repair");
+
+       confirmation.setHeaderText("Delete Repair " + repairDTO.getRepairId());
+
+       confirmation.setContentText(
+               "Are you sure you want to delete this repair?"
+       );
+
+       confirmation.showAndWait().ifPresent(response -> {
+
+           if (response == ButtonType.OK) {
+
+               boolean isDeleted =
+                       service.deleteRepair(repairDTO.getRepairId());
+
+               if (isDeleted) {
+
+                   showAlert(
+                           Alert.AlertType.INFORMATION,
+                           "Success",
+                           "Repair deleted successfully."
+                   );
+
+                   loadRepairDetails();
+
+                   clearDetails(null);
+
+               } else {
+
+                   showAlert(
+                           Alert.AlertType.ERROR,
+                           "Delete Failed",
+                           "Unable to delete repair."
+                   );
+               }
+           }
+       });
+       loadRepairDetails();
    }
     private void loadRepairDetails(){
         List<RepairDTO> repairList=service.getAllRepairDetails();
         tblRepairs.getItems().addAll(repairList);
     }
+    private void showAlert(
+            Alert.AlertType type,
+            String title,
+            String message) {
 
+        Alert alert = new Alert(type);
+
+        alert.setTitle(title);
+
+        alert.setHeaderText(null);
+
+        alert.setContentText(message);
+
+        alert.showAndWait();
+    }
 
 
 
