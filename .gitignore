@@ -37,3 +37,14 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Java
+*.class
+out/
+
+# Environment and sensitive configuration
+.env
+application-local.properties
+
+# Logs
+*.log
